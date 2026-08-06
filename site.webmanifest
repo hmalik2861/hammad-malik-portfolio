@@ -1,0 +1,10 @@
+{
+  "name": "Hammad Malik | Software Quality Engineer",
+  "short_name": "Hammad Malik",
+  "description": "Portfolio of Hammad Malik, Software Quality Engineer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
