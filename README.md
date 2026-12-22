@@ -26,3 +26,5 @@ On PowerShell, set `$env:QA_BROWSER = 'firefox'` or `'webkit'` before `npm test`
 Start each change from current main, use a short branch and check the pull request. The Portfolio checks job runs on pull requests and on main. GitHub Pages serves the root of main at https://hammadmalik.dev/. Preserve CNAME, .nojekyll and the case-sensitive asset names. Check the deployment status, then verify the public page and assets. Revert the affected change through a reviewed pull request if needed.
 
 The HTML content policy limits scripts and assets to local sources and form traffic to FormSubmit. Redirects, origin TLS, framing protection and MIME type enforcement need configuration at the HTTP edge. After changing those settings, verify both hostnames, form behavior and the PDF download.
+
+Keep the Cloudflare `email_off` comments around public email links. They keep those links usable without JavaScript. The same public address is also in the contact form and résumé.

@@ -190,6 +190,8 @@ test('content, links and menu work without scripts', async (t) => {
     );
   }
   assert.match(await page.locator('.stats-grid').textContent(), /1,000/);
+  assert.equal(await page.locator('a[href="mailto:hammad2861@gmail.com"]').count(), 4);
+  assert.match(await page.locator('.email-address').textContent(), /hammad2861@gmail\.com/);
   await page.locator('.menu-toggle').click();
   assert.ok(await page.locator('.mobile-nav a').first().isVisible());
 });
@@ -261,6 +263,22 @@ test('slow response blocks a second submission and times out safely', async (t) 
   assert.equal(await page.locator('#message').inputValue(), 'My draft');
   await send(page); // Playwright dismisses the explicit retry confirmation.
   assert.deepEqual(posts, [target]);
+});
+test('only an explicitly confirmed retry resends a retained draft', async (t) => {
+  const { page, posts } = await open(t, {}, (r, requests) =>
+    fake(r, { success: requests.length === 2 }),
+  );
+  await fill(page);
+  await send(page);
+  await page.waitForSelector('.copy-draft');
+  await send(page); // Dismissing the prompt keeps the same draft.
+  assert.deepEqual(posts, [target]);
+  assert.equal(await page.locator('#message').inputValue(), 'My draft');
+  page.once('dialog', (prompt) => prompt.accept());
+  await send(page);
+  await page.waitForSelector('form.is-success');
+  assert.deepEqual(posts, [target, target]);
+  assert.equal(await page.locator('#message').inputValue(), '');
 });
 test('automated accessibility checks on desktop and phone', async (t) => {
   const { page } = await open(t);
