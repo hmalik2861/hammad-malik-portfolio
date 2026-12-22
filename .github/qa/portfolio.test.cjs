@@ -148,9 +148,18 @@ test('15 responsive widths and first screen actions', async (t) => {
     assert.equal(size[0], size[1], JSON.stringify(size));
     if (width <= 540) assert.ok(size[2] < 844, JSON.stringify(size));
   }
-  await page.setViewportSize({ width: 1280, height: 850 });
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  for (const width of [320, 390, 600, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    const layout = await page.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      overflow: [...document.querySelectorAll('body *')]
+        .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
+        .map((el) => el.className || el.tagName),
+    }));
+    assert.equal(layout.width, width, JSON.stringify(layout));
+    assert.ok(await page.locator('.menu-toggle').isVisible());
+  }
 });
 test('content, links and menu work without scripts', async (t) => {
   const { page } = await open(t, {

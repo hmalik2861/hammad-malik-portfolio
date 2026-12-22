@@ -24,6 +24,8 @@ html {
   background: var(--bg);
 }
 body {
+  container: page / inline-size;
+  overflow-wrap: anywhere;
   min-width: 320px;
   margin: 0;
   color: var(--text);
@@ -51,7 +53,7 @@ h1,
 h2,
 h3,
 p {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 h1,
 h2,
@@ -689,7 +691,6 @@ p {
   font-size: 0.8rem;
   font-weight: 740;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 .experience-card h3 {
   margin: 0.47rem 0 0.65rem;
@@ -1381,7 +1382,8 @@ html {
 .footer-links a {
   font-size: 0.88rem;
 }
-@media (max-width: 72rem) {
+/* Size the layout against the reader's actual text size, including text-only zoom. */
+@container page (max-width: 72rem) {
   .header-contact {
     display: none;
   }
@@ -1421,6 +1423,8 @@ html {
   html {
     scroll-padding-top: 75px;
   }
+}
+@container page (max-width: 60rem) {
   .site-header,
   .site-header.scrolled {
     height: 68px;
@@ -1488,7 +1492,7 @@ html {
     left: 24%;
   }
 }
-@media (max-width: 47.5rem) {
+@container page (max-width: 47.5rem) {
   .section-shell,
   .site-header {
     width: calc(100% - 2.5rem);
@@ -1642,7 +1646,7 @@ html {
     gap: 1.3rem;
   }
 }
-@media (max-width: 37.5rem) {
+@container page (max-width: 37.5rem) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1680,6 +1684,43 @@ html {
   }
   .form-submit {
     width: 100%;
+  }
+}
+@container page (max-width: 19rem) {
+  .hero-portrait-col {
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-size: 17vw;
+  }
+  .stats-grid,
+  .experience-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .experience-timeline::before,
+  .company-badge {
+    display: none;
+  }
+  .timeline-period,
+  .experience-card {
+    grid-area: auto;
+  }
+  .section-shell,
+  .site-header {
+    width: calc(100% - 2rem);
+  }
+  .site-header::before {
+    inset-inline: -1rem;
+  }
+  .menu-toggle {
+    gap: 0.3rem;
+    padding-inline: 0;
+  }
+  .mobile-nav {
+    padding-inline: 0.5rem;
+  }
+  .section-kicker {
+    flex-wrap: wrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
