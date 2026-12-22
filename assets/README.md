@@ -1,11 +1,14 @@
-# Portfolio assets and delivery setup
+# Published assets
 
-- `profile-photo.jpg` is the portrait used in the hero section.
-- `Hammad-Malik-Resume.pdf` is the downloadable resume linked from the hero.
-- `social-preview.png` is the social-sharing preview image used by Open Graph and X cards.
+- `profile-photo.jpg` supplies the portrait.
+- `Hammad-Malik-Resume.pdf` is the public résumé.
+- `social-preview-v3.png` is the active 1200 × 630 social card. Keep earlier versions accessible for existing shares.
+- `qr-hammadmalik-dev.png` encodes https://hammadmalik.dev/ and includes a clear margin.
 
-## Gmail contact delivery
+To render the social card, install the test dependencies and Chromium as documented in the root README, then run `node .github/qa/social.cjs`. Inspect the result, rerun the tests and version the metadata URL if the published image changes.
 
-The contact form sends messages through FormSubmit to `hammad2861@gmail.com`, without leaving the portfolio page. It shows a success message after delivery and falls back to a standard submission if the in-page request is interrupted.
+## Contact
 
-On the first live submission, FormSubmit will email Gmail to confirm delivery. Approve that message once, then future enquiries will arrive in the inbox.
+The contact form forwards inquiries through FormSubmit. JavaScript sends one asynchronous request per intentional attempt. Only an explicit success response clears the draft. A delayed or ambiguous result keeps the text available for copying or direct email. Without JavaScript the native form posts directly to FormSubmit.
+
+Provider acceptance cannot guarantee inbox placement. Check the intended mailbox and spam folder for expected mail. Keep tests offline unless a live delivery check is specifically authorized. Do not put credentials in the repository.

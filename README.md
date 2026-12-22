@@ -1,11 +1,28 @@
-# Hammad Malik — Portfolio
+# Hammad Malik — Software Quality Engineer
 
-Personal portfolio website for Hammad Malik, Software Quality Engineer.
+A static portfolio built with semantic HTML, CSS and a small browser script. No package installation or build is needed for the published site.
 
-## Local preview
+## Local development
 
-Run the site from this folder with a static file server, then open the local URL in a browser.
+Start a static server in this folder, for example `python -m http.server 8000 --bind 127.0.0.1`, then visit http://127.0.0.1:8000. The regular page has a live contact form. Use the isolated checks below to test it.
+
+## Tests
+
+Use Node.js 24 and run these commands from the repository root.
+
+```sh
+cd .github/qa
+npm ci --ignore-scripts
+npx playwright install chromium firefox webkit
+npm test
+QA_BROWSER=firefox npm test
+QA_BROWSER=webkit npm test
+```
+
+On PowerShell, set `$env:QA_BROWSER = 'firefox'` or `'webkit'` before `npm test`. Remove that variable to return to Chromium. All test requests are intercepted. The test browser has no live form passthrough. Tests cover markup, QR decoding, navigation, responsive widths, keyboard access, accessibility checks, disabled scripts, provider responses, delays and duplicate sends.
 
 ## Publishing
 
-This repository is configured for GitHub Pages. The site is served from the `main` branch root.
+Start each change from current main, use a short branch and check the pull request. The Portfolio checks job runs on pull requests and on main. GitHub Pages serves the root of main at https://hammadmalik.dev/. Preserve CNAME, .nojekyll and the case-sensitive asset names. Check the deployment status, then verify the public page and assets. Revert the affected change through a reviewed pull request if needed.
+
+The HTML content policy limits scripts and assets to local sources and form traffic to FormSubmit. Redirects, origin TLS, framing protection and MIME type enforcement need configuration at the HTTP edge. After changing those settings, verify both hostnames, form behavior and the PDF download.

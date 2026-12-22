@@ -1,129 +1,159 @@
-const header = document.querySelector('.site-header');
-const menuToggle = document.querySelector('.menu-toggle');
-const mobileNav = document.querySelector('#mobile-nav');
-const reveals = document.querySelectorAll('[data-reveal]');
-const navLinks = document.querySelectorAll('.nav-link');
+'use strict';
 
-const setHeaderState = () => {
-  header?.classList.toggle('scrolled', window.scrollY > 16);
-};
+function initNavigation() {
+  const header = document.querySelector('.site-header');
+  const menu = header.querySelector('.menu');
+  const toggle = menu.querySelector('summary');
+  const links = [...header.querySelectorAll('.nav-link')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  let lastActive;
+  let queued = false;
 
-setHeaderState();
-window.addEventListener('scroll', setHeaderState, { passive: true });
+  function update() {
+    queued = false;
+    header.classList.toggle('scrolled', window.scrollY > 16);
+    const line = Math.max(header.offsetHeight + 20, window.innerHeight * 0.26);
+    const section = sections.filter((item) => item.getBoundingClientRect().top <= line).pop();
+    const atBottom =
+      Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight;
+    const active = atBottom ? '#contact' : section ? '#' + section.id : '#home';
+    if (active === lastActive) return;
+    lastActive = active;
+    for (const link of links) {
+      const current = link.hash === active;
+      link.classList.toggle('active', current);
+      if (current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
 
-menuToggle?.addEventListener('click', () => {
-  const isOpen = mobileNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
+  function queueUpdate() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }
 
-mobileNav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileNav.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  for (const name of ['resize', 'pageshow', 'hashchange', 'load']) {
+    window.addEventListener(name, queueUpdate);
+  }
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
   });
-});
+  document.addEventListener('focusin', (event) => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(max-width:60rem)').addEventListener('change', () => {
+    menu.open = false;
+  });
+  update();
+}
 
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+function initContact(form) {
+  const status = form.querySelector('#form-status');
+  const button = form.querySelector('.form-submit');
+  const text = button.querySelector('.button-text');
+  const recovery = form.querySelector('.recovery');
+  const fields = [...form.querySelectorAll('[required]')];
+  let pending = false;
+  let uncertain = false;
+
+  function validate(field) {
+    const empty = field.value && !field.value.trim();
+    field.setCustomValidity(empty ? 'Please enter more than spaces.' : '');
+  }
+
+  for (const field of fields) {
+    field.addEventListener('input', () => {
+      validate(field);
+      field.removeAttribute('aria-invalid');
+      if (form.classList.contains('is-success')) {
+        form.classList.remove('is-success');
+        status.textContent = '';
+      }
+    });
+    field.addEventListener('invalid', () => field.setAttribute('aria-invalid', 'true'));
+  }
+
+  form.querySelector('.copy-draft').addEventListener('click', async () => {
+    try {
+      const draft = fields.map((field) => field.labels[0].textContent + ': ' + field.value).join('\n\n');
+      await navigator.clipboard.writeText(draft);
+      status.textContent = 'Draft copied. You can paste it into your email.';
+    } catch {
+      form.elements.message.select();
+      status.textContent = 'Your message is selected. Use your device’s Copy command.';
+    }
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (pending) return;
+    fields.forEach(validate);
+    if (!form.reportValidity() || form.elements._honey.value) return;
+
+    // A previous request may already have reached the provider.
+    if (uncertain && !window.confirm('The previous message may already have arrived. Send another copy?'))
+      return;
+
+    const body = new FormData(form);
+    for (const field of fields) body.set(field.name, field.value.trim());
+    pending = true;
+    uncertain = false;
+    button.disabled = true;
+    for (const field of fields) field.readOnly = true;
+    recovery.hidden = true;
+    form.classList.remove('is-success');
+    text.textContent = 'Sending…';
+    status.textContent = 'Submitting your message…';
+
+    const controller = new AbortController();
+    const delay = setTimeout(() => {
+      status.textContent =
+        'Still waiting for FormSubmit. Your draft is safe here. Please avoid sending it again.';
+    }, 8000);
+    const timeout = setTimeout(() => controller.abort(), 75000);
+    try {
+      const response = await fetch(form.dataset.formEndpoint, {
+        method: 'POST',
+        body,
+        headers: { Accept: 'application/json' },
+        credentials: 'omit',
+        redirect: 'error',
+        signal: controller.signal,
       });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -30px' }
-  );
-
-  reveals.forEach((element) => revealObserver.observe(element));
-
-  const sections = [...document.querySelectorAll('main section[id], .site-header[id]')];
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      navLinks.forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`);
-      });
-    },
-    { threshold: 0.32, rootMargin: '-18% 0px -55%' }
-  );
-
-  sections.forEach((section) => sectionObserver.observe(section));
-
-  const counters = document.querySelectorAll('[data-count]');
-  const formatCount = (value) => new Intl.NumberFormat('en-US').format(value);
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const counter = entry.target;
-        const target = Number(counter.dataset.count);
-        const startedAt = performance.now();
-        const duration = 1200;
-        const animate = (now) => {
-          const progress = Math.min((now - startedAt) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 4);
-          counter.textContent = formatCount(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(animate);
-        };
-        requestAnimationFrame(animate);
-        counterObserver.unobserve(counter);
-      });
-    },
-    { threshold: 0.7 }
-  );
-  counters.forEach((counter) => counterObserver.observe(counter));
-} else {
-  reveals.forEach((element) => element.classList.add('is-visible'));
-  document.querySelectorAll('[data-count]').forEach((counter) => {
-    counter.textContent = new Intl.NumberFormat('en-US').format(Number(counter.dataset.count));
+      if (!response.ok) throw new Error('Unconfirmed request');
+      const result = await response.json();
+      if (result?.success !== true && result?.success !== 'true') {
+        throw new Error('Acceptance not confirmed');
+      }
+      form.reset();
+      form.classList.add('is-success');
+      status.textContent = 'FormSubmit accepted your message. Thank you for getting in touch.';
+      text.textContent = 'Send message';
+    } catch {
+      uncertain = true;
+      status.textContent =
+        'Delivery is unconfirmed. Your draft is still here. The message may already have arrived. You can copy it or email me directly.';
+      text.textContent = 'Try again';
+      recovery.hidden = false;
+    } finally {
+      clearTimeout(delay);
+      clearTimeout(timeout);
+      for (const field of fields) field.readOnly = false;
+      button.disabled = false;
+      pending = false;
+    }
   });
 }
 
-const form = document.querySelector('#contact-form');
-const formStatus = document.querySelector('#form-status');
-
-form?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  const submitButton = form.querySelector('.form-submit');
-  const buttonText = submitButton?.querySelector('.button-text');
-  const originalText = buttonText?.textContent;
-
-  form.classList.remove('is-success');
-  form.classList.add('is-sending');
-  if (buttonText) buttonText.textContent = 'Sending…';
-  formStatus.textContent = 'Sending your message securely…';
-
-  try {
-    const response = await fetch(form.dataset.formEndpoint, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
-    });
-
-    if (!response.ok) throw new Error('Message delivery failed');
-
-    form.reset();
-    form.classList.remove('is-sending');
-    form.classList.add('is-success');
-    if (buttonText) buttonText.textContent = 'Message sent';
-    formStatus.textContent = 'Message sent successfully. Hammad will be in touch soon.';
-  } catch {
-    formStatus.textContent = 'Completing secure delivery…';
-    form.submit();
-    return;
-  }
-
-  window.setTimeout(() => {
-    form.classList.remove('is-success');
-    if (buttonText && originalText) buttonText.textContent = originalText;
-  }, 5000);
-});
-
+initContact(document.querySelector('#contact-form'));
+initNavigation();
 document.querySelector('#year').textContent = new Date().getFullYear();
