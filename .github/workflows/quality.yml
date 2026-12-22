@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm audit --audit-level=high --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: QA_BROWSER=firefox npm test
