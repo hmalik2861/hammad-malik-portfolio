@@ -2,10 +2,14 @@
 
 - `profile-photo.jpg` supplies the portrait.
 - `Hammad-Malik-Resume.pdf` is the public résumé.
-- `social-preview-v3.png` is the active 1200 × 630 social card. Keep earlier versions accessible for existing shares.
+- `social-preview-v4.png` is the active 1200 × 630 social card. Keep earlier versions accessible for existing shares.
 - `qr-hammadmalik-dev.png` encodes https://hammadmalik.dev/ and includes a clear margin.
 
 To render the social card, install the test dependencies and Chromium as documented in the root README, then run `node .github/qa/social.cjs`. Inspect the result, rerun the tests and version the metadata URL if the published image changes.
+
+## Typography and illustrations
+
+Manrope and Newsreader are self-hosted Latin variable fonts from Fontsource. The SIL Open Font License texts accompany the WOFF2 files. The decorative signal pattern and the two project illustrations are original SVGs. They illustrate the work without using employer screenshots or product data.
 
 ## Contact
 

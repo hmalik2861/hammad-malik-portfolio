@@ -1,88 +1,132 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><title>Hammad Malik • Social card</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      width: 1200px;
-      height: 630px;
-      background: radial-gradient(ellipse at 5% 110%, #163d85 0%, transparent 42%), #090e19;
-      color: white;
-      padding: 52px 60px;
-      font:
-        26px 'Segoe UI',
-        sans-serif;
-      position: relative;
-    }
-    main {
-      width: 685px;
-    }
-    h1 {
-      font:
-        normal 98px/1 Georgia,
-        serif;
-      letter-spacing: -6px;
-      margin: 0 0 15px;
-    }
-    em {
-      color: #8abcff;
-    }
-    p {
-      margin: 0;
-      font-size: 37px;
-      letter-spacing: -0.7px;
-      font-weight: 600;
-    }
-    aside {
-      display: flex;
-      align-items: center;
-      margin-top: 58px;
-      gap: 32px;
-    }
-    #code {
-      background: white;
-      padding: 4px;
-      border-radius: 12px;
-      width: 272px;
-      height: 272px;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-    .side {
-      font-size: 21px;
-      font-weight: 650;
-      letter-spacing: 2px;
-      color: #a6cafa;
-    }
-    strong {
-      display: block;
-      color: white;
-      font-size: 37px;
-      letter-spacing: -1px;
-      margin-top: 6px;
-    }
-    #photo {
-      position: absolute;
-      right: 60px;
-      top: 51px;
-      height: 528px;
-      width: 375px;
-      object-fit: cover;
-      object-position: 50% 20%;
-      border-radius: 195px 195px 14px 14px;
-      border: 1px solid #679bdb;
-    }
-  </style>
-  <main>
-    <h1>Hammad <em>Malik.</em></h1>
-    <p>Software Quality Engineer</p>
-    <aside>
-      <img id="code" src="../../assets/qr-hammadmalik-dev.png" alt="Portfolio QR code" />
-      <div class="side">PORTFOLIO<strong>hammadmalik.dev</strong></div>
-    </aside>
-  </main>
-  <img id="photo" src="../../assets/profile-photo.jpg" alt="Hammad Malik" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Hammad Malik • Portfolio preview</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url('/assets/manrope.woff2');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: Newsreader;
+        src: url('/assets/newsreader.woff2');
+        font-style: italic;
+        font-weight: 200 800;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        position: relative;
+        overflow: hidden;
+        padding: 61px 65px;
+        background: radial-gradient(ellipse 52% 85% at 82% 55%, #dce7ff, transparent), #fafbf9;
+        color: #111b30;
+        font: 600 26px/1.35 Manrope;
+      }
+      main {
+        width: 685px;
+        position: relative;
+        z-index: 1;
+      }
+      h1 {
+        font-size: 92px;
+        font-weight: 720;
+        letter-spacing: -0.07em;
+        line-height: 1;
+        margin: 0;
+      }
+      em {
+        margin-left: 14px;
+        font: italic 460 102px/1 Newsreader;
+        color: #234fe6;
+        letter-spacing: -0.045em;
+      }
+      p {
+        margin: 10px 0 0;
+        font-size: 39px;
+        letter-spacing: -0.035em;
+        font-weight: 680;
+      }
+      aside {
+        display: flex;
+        align-items: center;
+        margin-top: 55px;
+        gap: 26px;
+      }
+      #code {
+        background: white;
+        border: 1px solid #d5dff2;
+        border-radius: 20px;
+        padding: 4px;
+        width: 272px;
+        height: 272px;
+        object-fit: contain;
+        image-rendering: pixelated;
+      }
+      .side {
+        font-size: 22px;
+        font-weight: 750;
+        color: #234fe6;
+        letter-spacing: 0.1em;
+      }
+      strong {
+        display: block;
+        color: #111b30;
+        font-size: 36px;
+        font-weight: 730;
+        letter-spacing: -0.05em;
+        margin-top: 4px;
+      }
+      #photo {
+        position: absolute;
+        right: 72px;
+        top: 66px;
+        height: 498px;
+        width: 398px;
+        object-fit: cover;
+        object-position: 50% 14%;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 8px #fafbf9,
+          0 0 0 16px #ecf1ff,
+          0 0 0 17px #afc4ff;
+      }
+      #waves {
+        position: absolute;
+        top: 0;
+        right: -280px;
+        width: 910px;
+        opacity: 0.62;
+      }
+      svg {
+        position: absolute;
+        top: 74px;
+        right: 76px;
+        width: 68px;
+        fill: #234fe6;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="waves" src="/assets/signal.svg" alt="" />
+    <main>
+      <h1>Hammad <em>Malik.</em></h1>
+      <p>Software Quality Engineer</p>
+      <aside>
+        <img id="code" src="/assets/qr-hammadmalik-dev.png" alt="Portfolio QR code" />
+        <div class="side">PORTFOLIO<strong>hammadmalik.dev</strong></div>
+      </aside>
+    </main>
+    <img id="photo" src="/assets/profile-photo.jpg" alt="Hammad Malik" />
+    <svg aria-hidden="true" viewBox="0 0 80 80">
+      <path d="M38 5Q39 40 73 41Q39 43 38 78Q36 43 2 41Q36 39 38 5Z" />
+      <path d="M68 0Q68 11 80 12Q68 12 68 24Q67 12 56 12Q67 11 68 0Z" />
+    </svg>
+  </body>
 </html>

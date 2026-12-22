@@ -84,7 +84,9 @@ function initContact(form) {
 
   form.querySelector('.copy-draft').addEventListener('click', async () => {
     try {
-      const draft = fields.map((field) => field.labels[0].textContent + ': ' + field.value).join('\n\n');
+      const draft = fields
+        .map((field) => field.labels[0].textContent + ': ' + field.value)
+        .join('\n\n');
       await navigator.clipboard.writeText(draft);
       status.textContent = 'Draft copied. You can paste it into your email.';
     } catch {
@@ -100,7 +102,10 @@ function initContact(form) {
     if (!form.reportValidity() || form.elements._honey.value) return;
 
     // A previous request may already have reached the provider.
-    if (uncertain && !window.confirm('The previous message may already have arrived. Send another copy?'))
+    if (
+      uncertain &&
+      !window.confirm('The previous message may already have arrived. Send another copy?')
+    )
       return;
 
     const body = new FormData(form);
@@ -154,6 +159,35 @@ function initContact(form) {
   });
 }
 
-initContact(document.querySelector('#contact-form'));
-initNavigation();
-document.querySelector('#year').textContent = new Date().getFullYear();
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === 'dark' ? '#0e1420' : '#fafbf9';
+}
+
+// Apply a saved preference before the first paint. Storage may be disabled.
+try {
+  if (localStorage.getItem('portfolio-theme') === 'dark') setTheme('dark');
+} catch {
+  /* The default light palette works without storage. */
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initContact(document.querySelector('#contact-form'));
+  initNavigation();
+  document.querySelector('#year').textContent = new Date().getFullYear();
+  const toggle = document.querySelector('.theme-toggle');
+  const dark = () => document.documentElement.dataset.theme === 'dark';
+  toggle.hidden = false;
+  toggle.setAttribute('aria-pressed', String(dark()));
+  toggle.addEventListener('click', () => {
+    const theme = dark() ? 'light' : 'dark';
+    setTheme(theme);
+    toggle.setAttribute('aria-pressed', String(dark()));
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      /* Keep the change for this visit. */
+    }
+  });
+});

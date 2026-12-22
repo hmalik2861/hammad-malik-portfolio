@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="255" viewBox="0 0 600 255" fill="none">
+  <defs>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#6F8CD8" opacity=".27"/>
+    </pattern>
+    <linearGradient id="panel" x1="147" y1="54" x2="435" y2="234" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#F5F8FF"/>
+    </linearGradient>
+    <linearGradient id="code" x1="263" y1="99" x2="419" y2="198" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#182746"/>
+      <stop offset="1" stop-color="#101C35"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(282 125) rotate(90) scale(175 299)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CAD8FF"/>
+      <stop offset="1" stop-color="#E4ECFF"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-50%" width="170%" height="210%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#283E8A" flood-opacity=".17"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#283E8A" flood-opacity=".07"/>
+    </filter>
+  </defs>
+  <path fill="url(#halo)" d="M0 0h600v255H0z"/>
+  <path fill="url(#grid)" d="M0 0h600v255H0z"/>
+  <path d="M53 127h33a18 18 0 0 0 18-18V83a18 18 0 0 1 18-18h47M86 127a18 18 0 0 1 18 18v26a18 18 0 0 0 18 18h44M104 127h54" stroke="#7999F3" stroke-width="2.5"/>
+  <path d="M434 68h36a18 18 0 0 1 18 18v10a18 18 0 0 0 18 18h37M467 203h33a18 18 0 0 0 18-18v-29a18 18 0 0 1 18-18h12" stroke="#8CA5EC" stroke-width="2" stroke-dasharray="4 5"/>
+  <g stroke="#234FE6" stroke-width="2.5">
+    <circle cx="49" cy="127" r="7" fill="#F2F6FF"/>
+    <circle cx="104" cy="127" r="6.5" fill="#E4ECFF"/>
+    <circle cx="550" cy="114" r="6.5" fill="#F2F6FF"/>
+  </g>
+  <circle cx="550" cy="139" r="4" fill="#A4B8F4"/>
+  <g filter="url(#shadow)">
+    <rect x="174.5" y="30.5" width="289" height="158" rx="13.5" fill="#C5D5FF" stroke="#A8BDF3"/>
+    <path d="M175 54h288" stroke="#A8BDF3"/>
+    <path d="M430 42h19" stroke="#839FEA" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="143.5" y="49.5" width="296" height="167" rx="14.5" fill="url(#panel)" stroke="#B6C7F0"/>
+    <path d="M144 77h295" stroke="#D8E2F8"/>
+    <g fill="#9EB3E8">
+      <circle cx="159" cy="63" r="3"/>
+      <circle cx="169" cy="63" r="3"/>
+      <circle cx="179" cy="63" r="3"/>
+    </g>
+    <rect x="225" y="59" width="125" height="8" rx="4" fill="#EEF2FC"/>
+    <rect x="157" y="91" width="91" height="111" rx="8" fill="#EFF4FF"/>
+    <rect x="165" y="99" width="75" height="22" rx="5" fill="#DCE6FF"/>
+    <g stroke="#234FE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m177 110 3 3 5-6"/>
+      <path d="M194 110h32"/>
+    </g>
+    <g stroke="#6D88CB" stroke-width="2" stroke-linecap="round">
+      <path d="M194 137h29m-29 20h24m-24 20h31"/>
+    </g>
+    <g stroke="#26967C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m177 137 3 3 5-6m-8 23 3 3 5-6m-8 23 3 3 5-6"/>
+    </g>
+    <rect x="257" y="91" width="169" height="111" rx="8" fill="url(#code)"/>
+    <path d="M257 111h169" stroke="#374B70"/>
+    <path d="M269 101h21" stroke="#9CB6FF" stroke-width="2.5" stroke-linecap="round"/>
+    <g stroke-width="2.5" stroke-linecap="round">
+      <path d="M270 124h21m-10 14h30m-21 14h25m-34 14h20m-31 14h23" stroke="#82A2FF"/>
+      <path d="M298 124h28m-7 14h45m-42 14h31m-45 14h34" stroke="#E1E9FD"/>
+      <path d="M333 124h24m14 14h26m-37 14h35" stroke="#70D6BC"/>
+      <path d="M271 191h15" stroke="#506796"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="391.5" y="151.5" width="115" height="61" rx="11.5" fill="#fff" stroke="#C1D1F8"/>
+    <circle cx="413" cy="172" r="8" fill="#DDF5EC"/>
+    <circle cx="413" cy="192" r="8" fill="#DDF5EC"/>
+    <path d="m409.5 172 2.4 2.5 4.6-5m-7 22.5 2.4 2.5 4.6-5" stroke="#18896E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M428 172h49m-49 20h32" stroke="#9BB0DB" stroke-width="3" stroke-linecap="round"/>
+    <path d="M485 172h4m-21 20h10" stroke="#D5DFF3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

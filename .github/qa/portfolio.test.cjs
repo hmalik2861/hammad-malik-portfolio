@@ -34,7 +34,9 @@ async function open(t, options = {}, responder) {
     posts = [];
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('console', (m) => {
-    if (/violat.*content security|blocked by content security|refused to (load|execute)/i.test(m.text()))
+    if (
+      /violat.*content security|blocked by content security|refused to (load|execute)/i.test(m.text())
+    )
       problems.push(m.text());
   });
   page.setDefaultTimeout(5000);
@@ -98,7 +100,10 @@ test('HTML parses, links resolve, social metadata, domain, QR and PDF agree', as
   assert.equal(await page.locator('[name="twitter:image"]').getAttribute('content'), card);
   assert.ok(card.startsWith(site + 'assets/'));
   assert.equal(await page.locator('#contact-form').getAttribute('data-form-endpoint'), target);
-  assert.equal(await page.locator('#contact-form').getAttribute('action'), target.replace('ajax/', ''));
+  assert.equal(
+    await page.locator('#contact-form').getAttribute('action'),
+    target.replace('ajax/', ''),
+  );
   assert.equal(await page.locator('a[href="mailto:hammad2861@gmail.com"]').count(), 4);
   assert.equal(await page.locator('.story').count(), 2);
   for (const key of [card.slice(site.length), 'assets/qr-hammadmalik-dev.png']) {
@@ -112,7 +117,9 @@ test('all sections track scroll, back to top and mobile keyboard work', async (t
   for (const id of ['work', 'experience', 'skills', 'education', 'certifications', 'contact']) {
     await page.locator('.desktop-nav a[href="#' + id + '"]').click();
     await page.waitForSelector('.desktop-nav a[href="#' + id + '"][aria-current="location"]');
-    assert.ok(await page.locator('#' + id + ' h2').evaluate((e) => e.getBoundingClientRect().top >= 60));
+    assert.ok(
+      await page.locator('#' + id + ' h2').evaluate((e) => e.getBoundingClientRect().top >= 60),
+    );
   }
   for (const s of [
     '.desktop-nav a[href="#home"]',
@@ -147,6 +154,15 @@ test('15 responsive widths and first screen actions', async (t) => {
     ]);
     assert.equal(size[0], size[1], JSON.stringify(size));
     if (width <= 540) assert.ok(size[2] < 844, JSON.stringify(size));
+  }
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const selector of ['h1', 'a.button-primary[href="#contact"]', 'a.button-secondary']) {
+      const element = page.locator(selector);
+      assert.ok(await element.isVisible(), selector);
+      const bounds = await element.boundingBox();
+      assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= 844, `${selector} at ${width}px`);
+    }
   }
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
   for (const width of [320, 390, 600, 768, 1024, 1280]) {
@@ -189,11 +205,54 @@ test('content, links and menu work without scripts', async (t) => {
       true,
     );
   }
-  assert.match(await page.locator('.stats-grid').textContent(), /1,000/);
+  assert.match(await page.locator('.stats-grid').textContent(), /10\+/);
   assert.equal(await page.locator('a[href="mailto:hammad2861@gmail.com"]').count(), 4);
   assert.match(await page.locator('.email-address').textContent(), /hammad2861@gmail\.com/);
   await page.locator('.menu-toggle').click();
   assert.ok(await page.locator('.mobile-nav a').first().isVisible());
+});
+test('theme toggle persists the selected theme across reloads', async (t) => {
+  const { page } = await open(t, { colorScheme: 'light' });
+  const toggle = page.locator('button.theme-toggle');
+  const html = page.locator('html');
+
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  await toggle.click();
+  assert.equal(await html.getAttribute('data-theme'), 'dark');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  await page.reload();
+  assert.equal(await html.getAttribute('data-theme'), 'dark');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  await toggle.click();
+  assert.equal(await html.getAttribute('data-theme'), 'light');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+});
+test('case study disclosures work with the keyboard and editorial content is present', async (t) => {
+  const { page } = await open(t);
+  const stories = page.locator('.story');
+  assert.equal(await stories.count(), 2);
+  for (const story of await stories.all()) {
+    const details = story.locator('details');
+    const summary = details.locator(':scope > summary');
+    assert.equal(await details.evaluate((e) => e.open), false);
+    await summary.press('Enter');
+    assert.equal(await details.evaluate((e) => e.open), true);
+
+    const illustration = story.locator('img');
+    await illustration.scrollIntoViewIfNeeded();
+    assert.ok(
+      await illustration.evaluate(async (image) => {
+        await image.decode();
+        return image.complete && image.naturalWidth > 0;
+      }),
+    );
+
+    await summary.press('Space');
+    assert.equal(await details.evaluate((e) => e.open), false);
+  }
+  assert.equal(await page.locator('.experience-item').count(), 7);
+  assert.equal(await page.locator('#about').count(), 1);
+  assert.equal(await page.locator('#values').count(), 1);
 });
 const fill = async (p) => {
   for (const [id, value] of Object.entries({
@@ -282,20 +341,25 @@ test('only an explicitly confirmed retry resends a retained draft', async (t) =>
   assert.deepEqual(posts, [target, target]);
   assert.equal(await page.locator('#message').inputValue(), '');
 });
-test('automated accessibility checks on desktop and phone', async (t) => {
-  const { page } = await open(t);
+test('automated accessibility checks on desktop and phone in both themes', async (t) => {
+  const { page } = await open(t, { colorScheme: 'light' });
   await page.evaluate(require('axe-core').source);
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    const failures = await page.evaluate(async () => {
-      const r = await axe.run(document, {
-        runOnly: {
-          type: 'tag',
-          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
-        },
+    const toggle = page.locator('button.theme-toggle');
+    for (const theme of ['light', 'dark']) {
+      const pressed = String(theme === 'dark');
+      if ((await toggle.getAttribute('aria-pressed')) !== pressed) await toggle.click();
+      const failures = await page.evaluate(async () => {
+        const r = await axe.run(document, {
+          runOnly: {
+            type: 'tag',
+            values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+          },
+        });
+        return r.violations.map((v) => [v.id, v.nodes.slice(0, 4).map((n) => n.target)]);
       });
-      return r.violations.map((v) => [v.id, v.nodes.slice(0, 4).map((n) => n.target)]);
-    });
-    assert.deepEqual(failures, [], JSON.stringify(failures));
+      assert.deepEqual(failures, [], `${theme} at ${width}px: ${JSON.stringify(failures)}`);
+    }
   }
 });

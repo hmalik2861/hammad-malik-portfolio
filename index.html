@@ -8,11 +8,11 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#fafbf9" />
     <meta name="robots" content="index, follow" />
     <meta
       name="description"
-      content="Hammad Malik is a Software Quality Engineer in Germany, specialising in test automation, cloud technologies and dependable software delivery."
+      content="Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore my work in test automation, connected devices and cloud deployment."
     />
     <meta
       name="keywords"
@@ -22,11 +22,11 @@
     <meta property="og:title" content="Hammad Malik | Software Quality Engineer" />
     <meta
       property="og:description"
-      content="Quality Engineering, Test Automation, Software Development and Cloud Technologies."
+      content="Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore my work in test automation, connected devices and cloud deployment."
     />
     <link rel="canonical" href="https://hammadmalik.dev/" />
     <meta property="og:url" content="https://hammadmalik.dev/" />
-    <meta property="og:image" content="https://hammadmalik.dev/assets/social-preview-v3.png" />
+    <meta property="og:image" content="https://hammadmalik.dev/assets/social-preview-v4.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -42,21 +42,24 @@
     <meta name="twitter:title" content="Hammad Malik | Software Quality Engineer" />
     <meta
       name="twitter:description"
-      content="Building dependable software through quality engineering and automation."
+      content="Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore my work in test automation, connected devices and cloud deployment."
     />
     <meta name="twitter:url" content="https://hammadmalik.dev/" />
-    <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v3.png" />
+    <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v4.png" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="manifest" href="site.webmanifest" />
     <title>Hammad Malik | Software Quality Engineer</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script src="script.js?v=4"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Hammad Malik",
         "jobTitle": "Software Quality Engineer",
-        "description": "Software Quality Engineer specialising in test automation, cloud technologies and reliable software delivery.",
+        "description": "Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore my work in test automation, connected devices and cloud deployment.",
         "email": "mailto:hammad2861@gmail.com",
         "url": "https://hammadmalik.dev/",
         "sameAs": ["https://www.linkedin.com/in/hammad-malik-98388786"],
@@ -66,505 +69,591 @@
   </head>
   <body id="home">
     <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="Hammad Malik, home"
-        ><span class="brand-mark">HM</span><span class="brand-dot">.</span></a
-      >
-      <nav class="desktop-nav" aria-label="Primary">
-        <a class="nav-link" href="#home">Home</a>
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#education">Education</a>
-        <a class="nav-link" href="#certifications">Credentials</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </nav>
-      <a class="header-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-      <details class="menu">
-        <summary class="menu-toggle">Menu <span aria-hidden="true"></span></summary>
-        <nav class="mobile-nav" aria-label="Mobile">
-          <a class="nav-link" href="#home">Home</a>
-          <a class="nav-link" href="#work">Work</a>
-          <a class="nav-link" href="#experience">Experience</a>
-          <a class="nav-link" href="#skills">Skills</a>
-          <a class="nav-link" href="#education">Education</a>
-          <a class="nav-link" href="#certifications">Credentials</a>
-          <a class="nav-link" href="#contact">Contact</a>
+      <div class="shell bar">
+        <a class="brand" href="#home" aria-label="Hammad Malik, home">HM<span>.</span></a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#certifications" class="nav-link">Credentials</a>
+          <a href="#contact" class="nav-link header-contact"
+            >Let’s talk
+            <svg
+              class="icon out"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
         </nav>
-      </details>
+        <div class="utilities">
+          <button
+            type="button"
+            class="theme-toggle"
+            aria-label="Dark mode"
+            aria-pressed="false"
+            hidden
+          >
+            <svg
+              class="icon moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" /></svg
+            ><svg
+              class="icon sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
+              />
+            </svg>
+          </button>
+          <details class="menu">
+            <summary class="menu-toggle">Menu <span aria-hidden="true"></span></summary>
+            <nav class="mobile-nav" aria-label="Mobile">
+              <a href="#home" class="nav-link">Home</a>
+              <a href="#work" class="nav-link">Work</a>
+              <a href="#experience" class="nav-link">Experience</a>
+              <a href="#skills" class="nav-link">Skills</a>
+              <a href="#education" class="nav-link">Education</a>
+              <a href="#certifications" class="nav-link">Credentials</a>
+              <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+          </details>
+        </div>
+      </div>
     </header>
     <main id="main" tabindex="-1">
-      <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="hero-portrait-col">
-          <div class="portrait-frame">
-            <div class="portrait-orbit portrait-orbit-one" aria-hidden="true"></div>
-            <div class="portrait-orbit portrait-orbit-two" aria-hidden="true"></div>
-            <img
-              src="assets/profile-photo.jpg"
-              alt="Hammad Malik"
-              width="1063"
-              height="1480"
-              fetchpriority="high"
-            />
-            <div class="portrait-label"><span class="status-dot"></span>Open to opportunities</div>
-          </div>
-          <div class="portrait-footnote">
-            <strong>Neu-Ulm, Germany</strong><span class="footnote-line"></span
-            ><span>10+ years in engineering</span>
-          </div>
-        </div>
-        <div class="hero-content">
-          <p class="section-kicker">
-            <span class="status-dot"></span>Test automation · Quality strategy · Cloud
-          </p>
-          <h1 id="hero-title">Hammad<br /><em>Malik.</em></h1>
-          <p class="hero-role">Software Quality Engineer</p>
-          <p class="hero-summary">
-            I help teams spot release risks early with automated tests, clear defect reports and practical
-            test plans.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact"
-              >Get in touch <span aria-hidden="true">↗</span></a
-            >
-            <a
-              class="button button-secondary"
-              href="assets/Hammad-Malik-Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View résumé (PDF, opens in a new tab)"
-              >View résumé <span aria-hidden="true">↗</span></a
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="availability">
+            <span class="status">Open to opportunities</span
+            ><span class="location"
+              ><svg
+                class="icon pin"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 22S4.5 15 4.5 9.5a7.5 7.5 0 0 1 15 0C19.5 15 12 22 12 22ZM15 9.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+              </svg>
+              Neu-Ulm, Germany</span
             >
           </div>
-          <div class="hero-socials">
-            <a
-              href="https://www.linkedin.com/in/hammad-malik-98388786"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn <span aria-hidden="true">↗</span></a
-            >
-            <!--email_off--><a href="mailto:hammad2861@gmail.com">Email <span aria-hidden="true">↗</span></a><!--/email_off-->
+          <div class="hero-content">
+            <h1 id="hero-title">Hammad <em>Malik.</em></h1>
+            <p class="hero-role">Software Quality Engineer</p>
+            <p class="hero-summary">
+              I help teams decide what’s ready to ship. I’ve automated release tests with Cypress and
+              checked how sensor readings reach mobile apps.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact"
+                >Get in touch
+                <svg
+                  class="icon out"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+              <a
+                class="button button-secondary"
+                href="assets/Hammad-Malik-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View résumé (PDF, opens in a new tab)"
+                ><svg
+                  class="icon pdf"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"
+                  />
+                </svg>
+                View résumé</a
+              >
+            </div>
+            <div class="hero-socials">
+              <a
+                class=""
+                href="https://www.linkedin.com/in/hammad-malik-98388786"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
+                  <path
+                    fill="var(--paper)"
+                    d="M5.2 9h3v10h-3zm1.5-4.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10.4 9h2.9v1.4q1-1.7 3.1-1.7c2.8 0 3.6 1.8 3.6 4.5V19h-3v-5q0-2.6-1.7-2.6-1.9 0-1.9 2.5V19h-3Z"
+                  /></svg
+                >LinkedIn</a
+              ><!--email_off--><a class="" href="mailto:hammad2861@gmail.com"
+                ><svg
+                  class="icon mail"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4.5 4.5h15a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm-1.5 2L12 13l9-6.5"
+                  /></svg
+                >Email</a
+              ><!--/email_off-->
+            </div>
+          </div>
+          <div class="hero-portrait-col">
+            <div class="portrait">
+              <img
+                src="assets/profile-photo.jpg"
+                width="1063"
+                height="1480"
+                alt="Hammad Malik"
+                fetchpriority="high"
+              />
+            </div>
+            <svg class="spark" aria-hidden="true" viewBox="0 0 80 80">
+              <path d="M38 5Q39 40 73 41Q39 43 38 78Q36 43 2 41Q36 39 38 5Z" />
+              <path d="M68 0Q68 11 80 12Q68 12 68 24Q67 12 56 12Q67 11 68 0Z" />
+            </svg>
           </div>
         </div>
       </section>
-
-      <section id="work" class="selected section-shell section-space" aria-label="Selected work">
-        <div class="section-head-row">
-          <div class="section-intro">
-            <p class="section-kicker"><span>01</span>Selected work</p>
-            <h2>Testing in <em>practice.</em></h2>
+      <section class="band tinted" id="work" aria-labelledby="work-title">
+        <div class="shell">
+          <div class="section-intro work-title">
+            <h2 id="work-title">Selected <em>work.</em></h2>
+            <a href="#experience"
+              >View experience
+              <svg
+                class="icon arrow"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+            ></a>
           </div>
-          <p class="section-note">
-            Two examples of how I work with developers, product owners and the people using their software.
-          </p>
-        </div>
-        <div class="stories">
-          <article class="story">
-            <p class="case-meta"><span>Hays</span> 2022 – 2023</p>
-            <h3>Tracing a release back to its tests</h3>
-            <p>
-              Our team needed to see which scenarios had run and which issues still needed investigation
-              before a release.
-            </p>
-            <p>
-              I worked with product owners to prioritize scenarios, automated tests with Cypress and
-              recorded results in Polarion. I used Jira to document defects and worked with developers to
-              reproduce them.
-            </p>
-            <div class="outcome">
-              <strong>What the team could use</strong>A record of test results and reproducible issues to
-              inform release decisions.
-            </div>
-          </article>
-          <article class="story">
-            <p class="case-meta"><span>trackle GmbH</span> 2021 – 2022</p>
-            <h3>Following a sensor reading into the app</h3>
-            <p>
-              A connected device has to collect accurate data and pass it to the app. A successful
-              connection alone only tells part of the story.
-            </p>
-            <p>
-              I tested and calibrated sensors, checked connectivity and tested the full workflow on Android
-              and iOS. I also wrote technical documentation to support troubleshooting.
-            </p>
-            <div class="outcome">
-              <strong>What the team could use</strong>Checks across the device and both mobile platforms,
-              with documentation for investigating problems.
-            </div>
-          </article>
+          <div class="stories">
+            <article class="story">
+              <img width="600" height="255" src="assets/release-flow.svg" alt="" />
+              <div class="story-copy">
+                <div class="meta"><span>Hays</span><span>Test automation</span></div>
+                <h3>What’s ready for release?</h3>
+                <p>
+                  Before a release, the team needed to know which production-line scenarios had passed
+                  and which defects were still open.
+                </p>
+                <details>
+                  <summary>
+                    My approach
+                    <svg
+                      class="icon arrow"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </summary>
+                  <p>
+                    I worked with product owners to pick the critical scenarios, automated them in
+                    Cypress and recorded the results in Polarion. For a failed check, I logged the
+                    steps in Jira so developers could reproduce it.
+                  </p>
+                  <p class="tool-list">Cypress · Polarion · Jira · Azure DevOps</p>
+                </details>
+              </div>
+            </article>
+            <article class="story">
+              <img width="600" height="255" src="assets/sensor.svg" alt="" />
+              <div class="story-copy">
+                <div class="meta"><span>trackle GmbH</span><span>Mobile testing</span></div>
+                <h3>From sensor to screen</h3>
+                <p>
+                  A sensor can pair with a phone and still give an inaccurate reading. I tested both
+                  the measurement and its path into the app.
+                </p>
+                <details>
+                  <summary>
+                    My approach
+                    <svg
+                      class="icon arrow"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </summary>
+                  <p>
+                    I calibrated the sensors and checked the full workflow on Android and iOS, from
+                    connecting the device to viewing the reading. I documented the steps so the team
+                    could investigate problems across both platforms.
+                  </p>
+                  <p class="tool-list">Sensor calibration · Android · iOS</p>
+                </details>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <section class="experience section-shell section-space" id="experience" aria-label="Experience">
-        <div class="section-head-row">
+      <section id="experience" class="band shell experience stats-section" aria-label="Experience">
+        <div class="intro-pair">
           <div class="section-intro">
-            <p class="section-kicker"><span>02</span>Experience</p>
-            <h2>From development to <em>quality.</em></h2>
+            <p class="kicker">01 <span></span> Career</p>
+            <h2>Experience<span>.</span></h2>
           </div>
-        </div>
-        <div id="about" class="bio">
-          <p>
-            I started as a software engineer in Pakistan, working on client projects, data platforms and
-            cloud infrastructure. I moved to Germany for my master’s in computer science and worked on
-            e-discovery software and connected devices alongside my studies.
-          </p>
-          <p>
-            At Uhlmann Pac-Systeme, I now plan tests and help teams investigate defects. I’m interested in
-            QA architecture and engineering leadership, especially how teams can share responsibility for
-            quality.
-          </p>
+          <div id="about" class="stats-grid">
+            <p>
+              10+ years in software engineering, from building data platforms in Lahore to testing
+              production-line software in Germany.
+            </p>
+          </div>
         </div>
         <ol class="experience-timeline">
-          <li class="experience-item current">
-            <div class="timeline-period"><span>2023 - Present</span><small>Germany</small></div>
-            <div class="company-badge" aria-hidden="true">UP</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>Uhlmann Pac-Systeme</p>
-                <span>Full-time</span>
-              </div>
-              <h3>Software Quality Engineer</h3>
+          <li class="experience-item">
+            <div class="period">Sep 2023 – Present</div>
+            <div>
+              <h3>Uhlmann Pac-Systeme</h3>
+              <p class="position">Software Quality Engineer</p>
               <p>
-                Plan test scenarios, guide issue triage, and connect quality strategy to daily delivery as
-                an internal team member.
+                After consulting on the project, I joined the in-house team. I plan manual and
+                automated tests and work with developers to reproduce defects and verify fixes.
               </p>
-              <div class="experience-tags">
-                <span>Quality strategy</span><span>Automation</span><span>Bug lifecycle</span
-                ><span>Cross-functional delivery</span>
-              </div>
-            </article>
+            </div>
+            <span class="place">Laupheim, Germany</span>
           </li>
           <li class="experience-item">
-            <div class="timeline-period"><span>2022 - 2023</span><small>Germany</small></div>
-            <div class="company-badge" aria-hidden="true">HY</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>Hays</p>
-                <span>Consulting</span>
-              </div>
-              <h3>Software QA Consultant</h3>
+            <div class="period">Feb 2022 – Sep 2023</div>
+            <div>
+              <h3>Hays</h3>
+              <p class="position">Software QA Consultant</p>
               <p>
-                Delivered automated coverage, traceability and release support for agile client teams using
-                Cypress, Polarion and Azure DevOps.
+                I worked with product owners to prioritize release tests and used Azure DevOps to
+                deploy builds to virtual machines for production-line integration.
               </p>
-              <div class="experience-tags">
-                <span>Cypress</span><span>Polarion</span><span>Jira</span><span>Azure DevOps</span>
-              </div>
-            </article>
+            </div>
+            <span class="place">Laupheim, Germany</span>
           </li>
           <li class="experience-item">
-            <div class="timeline-period"><span>2021 - 2022</span><small>Germany</small></div>
-            <div class="company-badge" aria-hidden="true">TK</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>trackle GmbH</p>
-                <span>Student role</span>
-              </div>
-              <h3>Student Assistant</h3>
-              <p>
-                Validated sensor and mobile-app behaviour across Android and iOS while improving technical
-                documentation.
-              </p>
-              <div class="experience-tags">
-                <span>Sensor validation</span><span>Android</span><span>iOS</span><span>Documentation</span>
-              </div>
-            </article>
+            <div class="period">Feb 2021 – Jan 2022</div>
+            <div>
+              <h3>trackle GmbH</h3>
+              <p class="position">Student Assistant, Software &amp; Sensor Testing</p>
+              <p>I tested mobile apps and sensors and wrote troubleshooting guides for the team.</p>
+            </div>
+            <span class="place">Bonn, Germany</span>
           </li>
           <li class="experience-item">
-            <div class="timeline-period"><span>2018 - 2020</span><small>Germany</small></div>
-            <div class="company-badge" aria-hidden="true">OT</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>OpenText</p>
-                <span>Working student</span>
-              </div>
-              <h3>Werkstudent</h3>
+            <div class="period">Oct 2018 – Oct 2020</div>
+            <div>
+              <h3>OpenText</h3>
+              <p class="position">Working Student, Software Development</p>
               <p>
-                Helped develop and support a C# case-management application while exploring automation for
-                e-discovery workflows.
+                I built a C# desktop application that automated case tracking and gave the team a view
+                of active and completed projects.
               </p>
-              <div class="experience-tags">
-                <span>C#</span><span>Desktop development</span><span>E-discovery</span
-                ><span>Automation</span>
-              </div>
-            </article>
+            </div>
+            <span class="place">Bonn, Germany</span>
           </li>
           <li class="experience-item">
-            <div class="timeline-period"><span>2017 - 2018</span><small>Pakistan</small></div>
-            <div class="company-badge" aria-hidden="true">CP</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>CloudPlex, Inc</p>
-                <span>Full-time</span>
-              </div>
-              <h3>Senior Software Engineer</h3>
+            <div class="period">Jan 2017 – Jul 2018</div>
+            <div>
+              <h3>CloudPlex, Inc.</h3>
+              <p class="position">Senior Software Engineer</p>
               <p>
-                Automated cloud deployments and support across Azure and AWS, helping teams migrate and
-                operate with repeatable procedures.
+                I automated deployments with Jenkins and Chef, helped clients move applications to
+                Azure and AWS, and trained their operations teams.
               </p>
-              <div class="experience-tags">
-                <span>AWS</span><span>Azure</span><span>Jenkins</span><span>Chef</span
-                ><span>PowerShell</span>
-              </div>
-            </article>
+            </div>
+            <span class="place">Lahore, Pakistan</span>
           </li>
           <li class="experience-item">
-            <div class="timeline-period"><span>2015 - 2016</span><small>Pakistan</small></div>
-            <div class="company-badge" aria-hidden="true">PL</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>Platalytics, Inc</p>
-                <span>Full-time</span>
-              </div>
-              <h3>Software Engineer</h3>
+            <div class="period">May 2015 – Dec 2016</div>
+            <div>
+              <h3>Platalytics, Inc.</h3>
+              <p class="position">Software Engineer</p>
               <p>
-                Built client projects and big-data platform capabilities while collaborating with
-                deployment, IoT and machine-learning teams.
+                I built features for a data analytics platform and wrote scripts to monitor services
+                after deployment.
               </p>
-              <div class="experience-tags">
-                <span>Big data</span><span>Apache Spark</span><span>IoT</span><span>Client delivery</span>
-              </div>
-            </article>
+            </div>
+            <span class="place">Lahore, Pakistan</span>
           </li>
           <li class="experience-item">
-            <div class="timeline-period"><span>2014 - 2015</span><small>Pakistan</small></div>
-            <div class="company-badge" aria-hidden="true">PU</div>
-            <article class="experience-card">
-              <div class="experience-topline">
-                <p>Punjab University College of Information Technology</p>
-                <span>Teaching</span>
-              </div>
-              <h3>Teaching Assistant</h3>
-              <p>
-                Mentored students in programming and algorithms through hands-on labs and practical
-                guidance.
-              </p>
-              <div class="experience-tags">
-                <span>Algorithms</span><span>Data structures</span><span>Mentoring</span
-                ><span>Leadership</span>
-              </div>
-            </article>
+            <div class="period">Feb 2014 – Jul 2015</div>
+            <div>
+              <h3>Punjab University College of Information Technology</h3>
+              <p class="position">Teaching Assistant</p>
+              <p>I ran weekly labs in object-oriented programming, data structures and algorithms.</p>
+            </div>
+            <span class="place">Lahore, Pakistan</span>
           </li>
         </ol>
       </section>
-      <section class="stats-section" aria-label="Career totals">
-        <div class="section-shell stats-grid">
-          <div class="stat-card">
-            <strong>10<b>+</b></strong
-            ><span>Years of experience</span>
-          </div>
-          <div class="stat-card">
-            <strong>7<b>+</b></strong
-            ><span>Companies and teams</span>
-          </div>
-          <div class="stat-card"><strong>2</strong><span>Countries of experience</span></div>
-          <div class="stat-card">
-            <strong>1,000<b>+</b></strong
-            ><span>Automated tests and checks across roles</span>
-          </div>
-          <div class="stat-card">
-            <strong>20<b>+</b></strong
-            ><span>Projects and initiatives</span>
-          </div>
-        </div>
-      </section>
-      <section class="skills section-shell section-space" id="skills" aria-label="Skills">
-        <div class="section-head-row">
+      <section class="band tinted" id="skills" aria-label="Skills">
+        <div class="shell">
           <div class="section-intro">
-            <p class="section-kicker"><span>03</span>Technical skills</p>
-            <h2>Tools I <em>work with.</em></h2>
+            <p class="kicker">02 <span></span> Technical skills</p>
+            <h2>How I work<span>.</span></h2>
           </div>
-        </div>
-        <div class="skills-grid">
-          <article class="skill-card skill-card-featured">
-            <div class="skill-icon" aria-hidden="true">⌁</div>
-            <p class="card-label">01 / Quality engineering</p>
-            <h3>Test Automation</h3>
-            <p>I use automated checks to catch regressions and make failures easier to reproduce.</p>
-            <div class="chips">
-              <span>Playwright</span><span>Cypress</span><span>Selenium</span><span>Vitest</span
-              ><span>API testing</span><span>Regression</span><span>UI testing</span><span>BDD / TDD</span
-              ><span>Test strategy</span><span>Risk-based testing</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
-            <p class="card-label">02 / Engineering</p>
-            <h3>Programming</h3>
-            <div class="chips">
-              <span>C#</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span
-              ><span>Python</span><span>PowerShell</span><span>Bash</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">◈</div>
-            <p class="card-label">03 / Infrastructure</p>
-            <h3>Cloud &amp; DevOps</h3>
-            <div class="chips">
-              <span>Azure</span><span>AWS</span><span>Azure DevOps</span><span>Jenkins</span
-              ><span>Chef</span><span>CI/CD</span><span>Docker</span><span>Linux</span
-              ><span>Networking</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">▣</div>
-            <p class="card-label">04 / Product</p>
-            <h3>Development</h3>
-            <div class="chips">
-              <span>.NET</span><span>REST APIs</span><span>WordPress</span><span>Mobile testing</span
-              ><span>Android</span><span>iOS</span><span>Big data</span><span>Apache Spark</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">✣</div>
-            <p class="card-label">05 / Delivery</p>
-            <h3>Tools</h3>
-            <div class="chips">
-              <span>Jira</span><span>Polarion</span><span>Git</span><span>GitHub</span><span>GitLab</span
-              ><span>Postman</span><span>Visual Studio</span><span>VS Code</span><span>Trello</span>
-            </div>
-          </article>
+          <div class="skills" id="values">
+            <article>
+              <svg
+                class="icon test"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Zm-4 10 3 3 5-6" />
+              </svg>
+              <div>
+                <h3>Test engineering</h3>
+                <p>
+                  I choose what to automate by looking at release risk and which checks the team runs
+                  most often.
+                </p>
+                <p class="tools">Cypress, Playwright, Selenium, Vitest, Postman</p>
+              </div>
+            </article>
+            <article>
+              <svg
+                class="icon device"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Zm4 16h2" />
+              </svg>
+              <div>
+                <h3>Connected devices</h3>
+                <p>I check sensor calibration, connectivity and the readings people see in the app.</p>
+                <p class="tools">Android, iOS, sensor calibration</p>
+              </div>
+            </article>
+            <article>
+              <svg
+                class="icon cloud"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5.5A4.8 4.8 0 0 1 18 19Z" />
+              </svg>
+              <div>
+                <h3>Cloud delivery</h3>
+                <p>
+                  I automate deployments and check application health across Windows and Linux
+                  environments.
+                </p>
+                <p class="tools">Azure, AWS, Azure DevOps, Jenkins, Chef</p>
+              </div>
+            </article>
+            <article>
+              <svg
+                class="icon code"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" />
+              </svg>
+              <div>
+                <h3>Software development</h3>
+                <p>
+                  I build internal tools and scripts to replace repetitive work in testing and
+                  operations.
+                </p>
+                <p class="tools">C#, .NET, TypeScript, SQL, Bash, PowerShell</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <section class="education-section" id="education" aria-label="Education">
-        <div class="section-shell section-space">
-          <div class="section-head-row">
-            <div class="section-intro">
-              <p class="section-kicker"><span>04</span>Education</p>
-              <h2>Academic <em>background.</em></h2>
-            </div>
-          </div>
-          <div class="education-grid">
-            <article class="education-card feature-education">
-              <p class="education-date">2018 - 2021</p>
-              <div>
-                <p class="card-label">The University of Bonn</p>
-                <h3>Master of Computer Science</h3>
-                <p class="education-detail">Intelligent Systems · Grade 2.5</p>
-              </div>
-              <div class="education-expand">
-                <span>Focus</span>
-                <p>Graphics, Vision, Audio and Information Management</p>
-                <span>Thesis</span>
-                <p>Ontology-based Modeling of Food Recipe Concepts and Process</p>
-              </div>
-            </article>
-            <article class="education-card">
-              <p class="education-date">2011 - 2015</p>
-              <div>
-                <p class="card-label">University of the Punjab, Lahore</p>
-                <h3>Bachelor of Computer Science</h3>
-                <p class="education-detail">Grade 3.60 · Dean’s Honor List</p>
-              </div>
-              <div class="education-expand">
-                <span>Beyond class</span>
-                <p>
-                  Teaching assistant, merit scholarship recipient, sports society and student activities.
-                </p>
-              </div>
-            </article>
-            <article class="education-card compact-education">
-              <p class="education-date">2006 - 2011</p>
-              <div>
-                <p class="card-label">PAF College Sargodha</p>
-                <h3>Pre-Engineering</h3>
-                <p class="education-detail">Leadership, dramatics, sports, arts and student societies.</p>
-              </div>
-            </article>
-          </div>
+      <section class="band shell qualifications" id="education" aria-label="Education">
+        <div class="section-intro">
+          <p class="kicker">03 <span></span> Studies</p>
+          <h2>Education<span>.</span></h2>
+        </div>
+        <div class="records">
+          <article>
+            <p class="period">2018 – 2021</p>
+            <h3>University of Bonn</h3>
+            <p>Master’s in Computer and Information Sciences</p>
+            <details>
+              <summary>
+                Research focus
+                <svg
+                  class="icon arrow"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </summary>
+              <p>
+                Intelligent systems, graphics, vision and information management. My thesis explored
+                how to represent recipe concepts and cooking processes in an ontology.
+              </p>
+            </details>
+          </article>
+          <article>
+            <p class="period">2011 – 2015</p>
+            <h3>University of the Punjab</h3>
+            <p>Bachelor’s in Computer Science, Lahore</p>
+            <p class="minor">Dean’s Honor List · Merit scholarship</p>
+          </article>
+          <article>
+            <p class="period">2006 – 2011</p>
+            <h3>PAF College Sargodha</h3>
+            <p>FSc, Pre-Engineering</p>
+          </article>
         </div>
       </section>
       <section
-        class="credentials section-shell section-space"
         id="certifications"
-        aria-label="Credentials and recognition"
+        class="band shell qualifications"
+        aria-label="Credentials and languages"
       >
-        <div class="section-head-row">
-          <div class="section-intro">
-            <p class="section-kicker"><span>05</span>Credentials and recognition</p>
-            <h2>Qualifications and <em>languages.</em></h2>
-          </div>
+        <div class="section-intro">
+          <p class="kicker">04 <span></span> Qualifications</p>
+          <h2>Credentials<span>.</span></h2>
         </div>
-        <div class="credential-grid">
-          <article class="credential-card credential-highlight">
-            <span class="credential-number">01</span>
-            <p class="card-label">Requirements engineering</p>
+        <div class="records">
+          <article>
             <h3>IREB CPRE</h3>
-            <p>Certified Professional for Requirements Engineering - Foundation Level.</p>
+            <p>Certified Professional for Requirements Engineering, Foundation Level</p>
           </article>
-          <article class="credential-card">
-            <span class="credential-number">02</span>
-            <p class="card-label">Quality assurance</p>
+          <article>
             <h3>ISTQB Foundation</h3>
-            <p>Foundation-level testing principles, techniques and quality practices.</p>
+            <p>Software testing principles and techniques</p>
           </article>
-          <article class="credential-card">
-            <span class="credential-number">03</span>
-            <p class="card-label">English proficiency</p>
-            <h3>IELTS 7.5</h3>
-            <p>CEFR C1 - professional working proficiency.</p>
+          <article>
+            <h3>Languages</h3>
+            <ul class="languages">
+              <li>English <span>IELTS 7.5 · C1</span></li>
+              <li>German <span>telc Deutsch A1</span></li>
+              <li>Urdu <span>Native</span></li>
+            </ul>
           </article>
-          <article class="credential-card">
-            <span class="credential-number">04</span>
-            <p class="card-label">German language</p>
-            <h3>telc Deutsch A1</h3>
-            <p>Building German fluency through continued study and everyday practice.</p>
-          </article>
-        </div>
-        <div class="recognition-grid">
-          <div class="awards-block">
-            <p class="card-label">Recognition</p>
-            <div class="award-list">
-              <article>
-                <span>✦</span>
-                <div>
-                  <h3>Dean’s Honor List</h3>
-                  <p>Academic recognition for sustained achievement.</p>
-                </div>
-              </article>
-              <article>
-                <span>◉</span>
-                <div>
-                  <h3>Best Oral Presentation</h3>
-                  <p>Recognised for clear communication and presentation.</p>
-                </div>
-              </article>
-              <article>
-                <span>⌁</span>
-                <div>
-                  <h3>Sports &amp; participation awards</h3>
-                  <p>A record of engagement beyond technical work.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="languages-block">
-            <p class="card-label">Languages</p>
-            <div class="language-chips">
-              <span><b>English</b> Full professional</span><span><b>German</b> A1 · progressing</span
-              ><span><b>Urdu</b> Native</span>
-            </div>
-          </div>
         </div>
       </section>
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="section-shell contact-grid">
+      <section class="contact-section band" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact-grid">
           <div class="contact-copy">
-            <p class="section-kicker"><span>06</span>Contact</p>
-            <h2 id="contact-title">Let’s talk about <em>quality.</em></h2>
+            <p class="kicker">05 <span></span> Contact</p>
+            <h2 id="contact-title">Let’s <em>talk.</em></h2>
             <p>
-              Hiring a quality engineer or looking for help with a test strategy? Tell me about your team,
-              your next release or the problem you’re trying to solve.
+              Hiring a quality engineer or planning your next release? Tell me what you’re building and
+              where you need help.
             </p>
             <!--email_off--><a class="email-address" href="mailto:hammad2861@gmail.com"
-              >hammad2861@gmail.com <span aria-hidden="true">↗</span></a
+              >hammad2861@gmail.com
+              <svg
+                class="icon out"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
             ><!--/email_off-->
             <a
               class="linkedin-contact"
               href="https://www.linkedin.com/in/hammad-malik-98388786"
               target="_blank"
               rel="noopener noreferrer"
-              >Connect on LinkedIn <span aria-hidden="true">↗</span></a
-            >
+              >Connect on LinkedIn
+              <svg
+                class="icon out"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
           </div>
           <form
             class="contact-form"
@@ -634,15 +723,15 @@
             </div>
             <div class="form-field-wide privacy">
               <p>
-                All fields are required. FormSubmit forwards your details to my Gmail so I can reply. Please
-                leave out sensitive information.
+                All fields are required. FormSubmit forwards your details to my Gmail so I can reply.
+                Please leave out sensitive information.
               </p>
               <details id="privacy">
                 <summary>How your message is handled</summary>
                 <p>
-                  FormSubmit receives your name, email, subject and message and says it retains submissions
-                  for 30 days. This period applies to FormSubmit’s copy. I receive the email in Gmail. You
-                  can email me directly to ask about your data or to skip the form.
+                  FormSubmit receives your name, email, subject and message and says it retains
+                  submissions for 30 days. This period applies to FormSubmit’s copy. I receive the
+                  email in Gmail. You can email me directly to ask about your data or to skip the form.
                 </p>
                 <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer"
                   >FormSubmit privacy policy ↗</a
@@ -650,35 +739,58 @@
               </details>
             </div>
             <button class="button button-primary form-submit" type="submit">
-              <span class="button-text">Send message</span><span aria-hidden="true">↗</span>
+              <span class="button-text">Send message</span
+              ><svg
+                class="icon arrow"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
             </button>
             <p class="form-status" id="form-status" role="status" aria-atomic="true"></p>
             <div class="recovery form-field-wide" hidden>
               <button type="button" class="copy-draft">Copy draft</button>
-              <!--email_off--><a href="mailto:hammad2861@gmail.com">Email Hammad directly ↗</a><!--/email_off-->
+              <!--email_off--><a href="mailto:hammad2861@gmail.com">Email Hammad directly ↗</a
+              ><!--/email_off-->
             </div>
           </form>
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-      <div class="section-shell footer-inner">
-        <a class="brand" href="#home" aria-label="Hammad Malik, back to top"
-          ><span class="brand-mark">HM</span><span class="brand-dot">.</span></a
-        >
+    <footer>
+      <div class="shell footer-inner">
+        <a class="brand" href="#home" aria-label="Hammad Malik, home">HM<span>.</span></a>
         <p>© <span id="year">2026</span> Hammad Malik</p>
         <div class="footer-links">
           <a
+            class=""
             href="https://www.linkedin.com/in/hammad-malik-98388786"
             target="_blank"
             rel="noopener noreferrer"
             >LinkedIn</a
-          >
-          <!--email_off--><a href="mailto:hammad2861@gmail.com">Email</a><!--/email_off-->
-          <a href="#home">Back to top ↑</a>
+          ><!--email_off--><a class="" href="mailto:hammad2861@gmail.com">Email</a
+          ><!--/email_off--><a href="#home"
+            >Back to top
+            <svg
+              class="icon up"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20V4m-7 7 7-7 7 7" /></svg
+          ></a>
         </div>
       </div>
     </footer>
-    <script src="script.js?v=3"></script>
   </body>
 </html>
