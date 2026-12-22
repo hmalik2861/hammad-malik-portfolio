@@ -2,7 +2,7 @@
 
 - `profile-photo.jpg` supplies the portrait.
 - `Hammad-Malik-Resume.pdf` is the public résumé.
-- `social-preview-v4.png` is the active 1200 × 630 social card. Keep earlier versions accessible for existing shares.
+- `social-preview-v5.png` is the active 1200 × 630 social card. Keep earlier versions accessible for existing shares.
 - `qr-hammadmalik-dev.png` encodes https://hammadmalik.dev/ and includes a clear margin.
 
 To render the social card, install the test dependencies and Chromium as documented in the root README, then run `node .github/qa/social.cjs`. Inspect the result, rerun the tests and version the metadata URL if the published image changes.

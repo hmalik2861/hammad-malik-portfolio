@@ -4,7 +4,7 @@
   "description": "Portfolio of Hammad Malik, Software Quality Engineer.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#0e1420",
+  "theme_color": "#0e1420",
   "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
