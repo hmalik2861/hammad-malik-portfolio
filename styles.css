@@ -61,7 +61,8 @@ h3,
 p {
   margin-top: 0;
 }
-.sr-only {
+.sr-only,
+.form-status:empty {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1351,9 +1352,6 @@ html {
 }
 .privacy details p {
   margin-top: 0.7rem;
-}
-.form-status:empty {
-  display: none;
 }
 .form-status {
   margin: 0;

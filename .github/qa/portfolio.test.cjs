@@ -209,6 +209,8 @@ const fake = (r, json, status = 200) =>
   r.fulfill({ status, json, headers: { 'Access-Control-Allow-Origin': '*' } });
 test('blank fields, whitespace and malformed email stay local', async (t) => {
   const { page, posts } = await open(t);
+  // The live region must already be exposed when the first status arrives.
+  assert.equal(await page.getByRole('status').count(), 1);
   await send(page);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'name');
   await fill(page);
