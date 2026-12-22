@@ -183,6 +183,10 @@ test('content, links and menu work without scripts', async (t) => {
     reducedMotion: 'no-preference',
     viewport: { width: 390, height: 844 },
   });
+  assert.equal(
+    await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor),
+    'rgb(14, 20, 32)',
+  );
   for (const sel of [
     'h1',
     '.hero-portrait-col',
@@ -211,22 +215,35 @@ test('content, links and menu work without scripts', async (t) => {
   await page.locator('.menu-toggle').click();
   assert.ok(await page.locator('.mobile-nav a').first().isVisible());
 });
-test('theme toggle persists the selected theme across reloads', async (t) => {
+test('dark is the default and explicit theme choices persist', async (t) => {
   const { page } = await open(t, { colorScheme: 'light' });
   const toggle = page.locator('button.theme-toggle');
   const html = page.locator('html');
+  const checkTheme = async (theme) => {
+    const dark = theme === 'dark';
+    assert.equal(await html.getAttribute('data-theme'), theme);
+    assert.equal(await toggle.getAttribute('aria-pressed'), String(dark));
+    assert.equal(
+      await page.locator('meta[name="theme-color"]').getAttribute('content'),
+      dark ? '#0e1420' : '#fafbf9',
+    );
+    assert.equal(
+      await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor),
+      dark ? 'rgb(14, 20, 32)' : 'rgb(250, 251, 249)',
+    );
+  };
 
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  await checkTheme('dark');
   await toggle.click();
-  assert.equal(await html.getAttribute('data-theme'), 'dark');
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  await checkTheme('light');
   await page.reload();
-  assert.equal(await html.getAttribute('data-theme'), 'dark');
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  await checkTheme('light');
   await toggle.click();
-  assert.equal(await html.getAttribute('data-theme'), 'light');
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  await checkTheme('dark');
+  await page.reload();
+  await checkTheme('dark');
 });
+
 test('case study disclosures work with the keyboard and editorial content is present', async (t) => {
   const { page } = await open(t);
   const stories = page.locator('.story');

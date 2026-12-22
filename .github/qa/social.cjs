@@ -20,7 +20,7 @@ const root = path.resolve(__dirname, '../..');
       if ([...document.fonts].some((f) => f.status !== 'loaded'))
         throw Error('Missing social card font');
     });
-    await page.screenshot({ path: path.join(root, 'assets/social-preview-v4.png') });
+    await page.screenshot({ path: path.join(root, 'assets/social-preview-v5.png') });
   } finally {
     await browser.close();
   }

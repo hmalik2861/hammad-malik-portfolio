@@ -3,10 +3,6 @@
     <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#68B6A8" opacity=".34"/>
     </pattern>
-    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(309 135) rotate(90) scale(168 296)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#AEE4D9"/>
-      <stop offset="1" stop-color="#D9F3EE"/>
-    </radialGradient>
     <linearGradient id="phone" x1="221" y1="27" x2="351" y2="224" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff"/>
       <stop offset="1" stop-color="#EDF9F7"/>
@@ -24,7 +20,6 @@
       <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#146654" flood-opacity=".12"/>
     </filter>
   </defs>
-  <path fill="url(#halo)" d="M0 0h600v255H0z"/>
   <path fill="url(#grid)" d="M0 0h600v255H0z"/>
   <circle cx="294" cy="125" r="106" stroke="#90CBBD"/>
   <circle cx="294" cy="125" r="128" stroke="#A3D7CC" stroke-dasharray="3 5"/>

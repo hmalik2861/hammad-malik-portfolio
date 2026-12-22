@@ -167,9 +167,9 @@ function setTheme(theme) {
 
 // Apply a saved preference before the first paint. Storage may be disabled.
 try {
-  if (localStorage.getItem('portfolio-theme') === 'dark') setTheme('dark');
+  if (localStorage.getItem('portfolio-theme') === 'light') setTheme('light');
 } catch {
-  /* The default light palette works without storage. */
+  /* The page defaults to dark even without storage. */
 }
 
 document.addEventListener('DOMContentLoaded', () => {

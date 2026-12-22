@@ -11,16 +11,11 @@
       <stop stop-color="#182746"/>
       <stop offset="1" stop-color="#101C35"/>
     </linearGradient>
-    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(282 125) rotate(90) scale(175 299)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#CAD8FF"/>
-      <stop offset="1" stop-color="#E4ECFF"/>
-    </radialGradient>
     <filter id="shadow" x="-35%" y="-50%" width="170%" height="210%" color-interpolation-filters="sRGB">
       <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#283E8A" flood-opacity=".17"/>
       <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#283E8A" flood-opacity=".07"/>
     </filter>
   </defs>
-  <path fill="url(#halo)" d="M0 0h600v255H0z"/>
   <path fill="url(#grid)" d="M0 0h600v255H0z"/>
   <path d="M53 127h33a18 18 0 0 0 18-18V83a18 18 0 0 1 18-18h47M86 127a18 18 0 0 1 18 18v26a18 18 0 0 0 18 18h44M104 127h54" stroke="#7999F3" stroke-width="2.5"/>
   <path d="M434 68h36a18 18 0 0 1 18 18v10a18 18 0 0 0 18 18h37M467 203h33a18 18 0 0 0 18-18v-29a18 18 0 0 1 18-18h12" stroke="#8CA5EC" stroke-width="2" stroke-dasharray="4 5"/>
