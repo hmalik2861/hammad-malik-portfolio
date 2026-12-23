@@ -620,33 +620,10 @@ details[open] summary .icon {
 .story strong {
   color: var(--ink);
 }
-.examples {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-.examples > p,
-.example-list p {
-  margin-top: 0.5rem;
-}
-.example-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1.5rem 2rem;
-  list-style: none;
-  margin: 1.6rem 0;
-}
-.example-list li {
-  border-top: 1px solid var(--line);
-  padding-top: 1rem;
-}
-.example-list p {
-  font-size: 0.96rem;
-}
-.examples a,
 .tool-list a {
   color: var(--blue);
   font-weight: 730;
 }
-.examples a:hover,
 .tool-list a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
