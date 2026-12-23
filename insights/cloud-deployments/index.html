@@ -4,54 +4,39 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; upgrade-insecure-requests"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0e1420" />
     <meta name="robots" content="index, follow" />
-    <meta
-      name="description"
-      content="A practical post-deployment checklist for cloud applications covering health, configuration and a representative user journey."
-    />
+    <meta name="description" content="A practical post-deployment checklist for cloud applications covering health, configuration and a representative user journey." />
     <meta name="author" content="Hammad Malik" />
     <link rel="canonical" href="https://hammadmalik.dev/insights/cloud-deployments/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="What to check after a cloud deployment | Hammad Malik" />
-    <meta
-      property="og:description"
-      content="A practical post-deployment checklist for cloud applications covering health, configuration and a representative user journey."
-    />
+    <meta property="og:description" content="A practical post-deployment checklist for cloud applications covering health, configuration and a representative user journey." />
     <meta property="og:url" content="https://hammadmalik.dev/insights/cloud-deployments/" />
     <meta property="og:site_name" content="Hammad Malik" />
     <meta property="og:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev."
-    />
+    <meta property="og:image:alt" content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev." />
     <meta property="article:published_time" content="2026-12-23" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="What to check after a cloud deployment | Hammad Malik" />
-    <meta
-      name="twitter:description"
-      content="A practical post-deployment checklist for cloud applications covering health, configuration and a representative user journey."
-    />
+    <meta name="twitter:description" content="A practical post-deployment checklist for cloud applications covering health, configuration and a representative user journey." />
     <meta name="twitter:url" content="https://hammadmalik.dev/insights/cloud-deployments/" />
     <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
-    <meta
-      name="twitter:image:alt"
-      content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev."
-    />
+    <meta name="twitter:image:alt" content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev." />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>What to check after a cloud deployment | Hammad Malik</title>
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=7" />
-    <link rel="stylesheet" href="/insights/article.css?v=1" />
-    <script src="/script.js?v=6"></script>
+    <link rel="stylesheet" href="/styles.css?v=a072d71eaf88" />
+    <link rel="stylesheet" href="/insights/article.css?v=54a1d8ff8758" />
+    <script src="/script.js?v=1da17cdaea78"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -81,31 +66,11 @@
       <div class="shell bar">
         <a class="brand" href="/" aria-label="Hammad Malik, home">HM<span>.</span></a>
         <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
-          <svg
-            class="icon moon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
           </svg>
-          <svg
-            class="icon sun"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
-            />
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" />
           </svg>
         </button>
       </div>
@@ -116,26 +81,14 @@
           <div class="shell insight-measure">
             <nav aria-label="Breadcrumb">
               <a class="insight-breadcrumb" href="/#insights">
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19 12H5m7-7-7 7 7 7" />
                 </svg>
                 All insights
               </a>
             </nav>
             <h1 id="insight-title">What to check after a cloud deployment</h1>
-            <p class="insight-intro">
-              The deployment finished, sign-in works, and the dashboard is empty. A release check for
-              an application on Azure or AWS should catch this before a customer does.
-            </p>
+            <p class="insight-intro">The deployment finished, sign-in works, and the dashboard is empty. A release check for an application on Azure or AWS should catch this before a customer does.</p>
             <p class="insight-byline">
               <span>By <a href="/" rel="author">Hammad Malik</a></span>
               <time datetime="2026-12-23">December 23, 2026</time>
@@ -144,37 +97,32 @@
         </header>
         <div class="shell insight-measure insight-content">
           <section>
-            <h2>Verify the running version</h2>
-            <p>
-              Begin by checking the deployed version against the release identifier. If the application
-              exposes a version endpoint or includes a build identifier in logs, compare it with the
-              release record. Confirm the environment name before interpreting the result.
-            </p>
-            <p>
-              Check application health and dependency readiness. A process can be running while its
-              database connection or external configuration is unavailable. Use approved monitoring
-              views and check for errors around the deployment time. Where multiple instances serve
-              traffic, check whether the rollout has finished across the intended instances.
-            </p>
+            <h2 id="section-1">Verify the running version</h2>
+            <p>Compare the running build identifier with the release record and confirm the environment. If traffic reaches multiple instances, check that the intended rollout has finished across them.</p>
+            <p>Check dependency readiness as well as process health. A running application may still lack its database connection or required configuration. Review approved monitoring views around the deployment time.</p>
+            <ol class="insight-flow" role="list">
+              <li>Release ID</li>
+              <li>Running instances</li>
+              <li>Dependencies</li>
+              <li>Customer workflow</li>
+            </ol>
+            <div class="insight-table">
+              <table aria-labelledby="section-1">
+                <thead><tr><th scope="col">Check</th><th scope="col">Evidence to inspect</th></tr></thead>
+                <tbody>
+                  <tr><td>Version</td><td>Build ID matches release record</td></tr>
+                  <tr><td>Readiness</td><td>Dependencies report ready</td></tr>
+                  <tr><td>Rollout</td><td>Intended instances run the release</td></tr>
+                  <tr><td>Journey</td><td>Known sample orders appear</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
           <section>
-            <h2>Check a task a customer needs to finish</h2>
-            <p>
-              Use a dedicated test account with known sample data. Sign in and open the dashboard. If
-              the account has two sample orders, check that both appear with the expected status. A
-              check for a visible dashboard heading would miss a failure to load either order.
-            </p>
-            <p>
-              If the check fails, capture the timestamp, environment, release identifier and request
-              correlation ID when available. Compare the failure with the release procedure and alert
-              the responsible team. Follow the established rollback process if the release criteria
-              require it.
-            </p>
-            <p>
-              For example, if sign-in succeeds but the dashboard is empty, check the dashboard request
-              status and response shape. A successful HTTP response can still contain unexpected data.
-              Record what you observed without including account details.
-            </p>
+            <h2 id="section-2">Check a customer task</h2>
+            <p>Use a dedicated test account with known sample data. Sign in, open the dashboard and verify that both sample orders appear with their expected statuses. A visible heading alone cannot establish that the orders loaded.</p>
+            <p>If the dashboard is empty, inspect the request status and response shape. A successful HTTP response can still contain unexpected data. Capture the timestamp, environment, release ID and correlation ID without account details.</p>
+            <p>Compare the failure with the release criteria and alert the responsible team. Follow the established rollback process when those criteria require it.</p>
           </section>
           <nav class="insight-pagination" aria-label="More insights">
             <a class="insight-next" href="/insights/reproducing-software-defects/">
@@ -182,16 +130,7 @@
                 <span class="insight-next-label">Next article</span>
                 <span class="insight-next-title">How to reproduce a bug that depends on timing</span>
               </span>
-              <svg
-                class="icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14m-7-7 7 7-7 7" />
               </svg>
             </a>
@@ -206,16 +145,7 @@
         <div class="footer-links">
           <a href="#top">
             Back to top
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20V4m-7 7 7-7 7 7" />
             </svg>
           </a>

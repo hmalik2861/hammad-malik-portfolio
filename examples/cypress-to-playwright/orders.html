@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order dispatch</title>
+  </head>
+  <body>
+    <h1>Order dispatch</h1>
+    <p>Order <strong>QA-104</strong></p>
+    <p>Status <output aria-label="Order status" data-cy="order-status">Pending</output></p>
+    <button type="button" data-cy="ship-order">Ship order</button>
+    <script>
+      const ship = document.querySelector('[data-cy="ship-order"]');
+      ship.addEventListener('click', () => {
+        document.querySelector('output').value = 'Shipped';
+        ship.disabled = true;
+      });
+    </script>
+  </body>
+</html>

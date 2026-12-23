@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1420" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Hammad Malik’s path from software development to quality engineering illustrates how code knowledge helps investigate a failed workflow." />
+    <meta name="author" content="Hammad Malik" />
+    <link rel="canonical" href="https://hammadmalik.dev/insights/developer-perspective/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="What writing software taught me about testing | Hammad Malik" />
+    <meta property="og:description" content="Hammad Malik’s path from software development to quality engineering illustrates how code knowledge helps investigate a failed workflow." />
+    <meta property="og:url" content="https://hammadmalik.dev/insights/developer-perspective/" />
+    <meta property="og:site_name" content="Hammad Malik" />
+    <meta property="og:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev." />
+    <meta property="article:published_time" content="2026-12-23" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What writing software taught me about testing | Hammad Malik" />
+    <meta name="twitter:description" content="Hammad Malik’s path from software development to quality engineering illustrates how code knowledge helps investigate a failed workflow." />
+    <meta name="twitter:url" content="https://hammadmalik.dev/insights/developer-perspective/" />
+    <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
+    <meta name="twitter:image:alt" content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev." />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>What writing software taught me about testing | Hammad Malik</title>
+    <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=a072d71eaf88" />
+    <link rel="stylesheet" href="/insights/article.css?v=54a1d8ff8758" />
+    <script src="/script.js?v=1da17cdaea78"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "What writing software taught me about testing",
+        "description": "Hammad Malik’s path from software development to quality engineering illustrates how code knowledge helps investigate a failed workflow.",
+        "url": "https://hammadmalik.dev/insights/developer-perspective/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hammadmalik.dev/insights/developer-perspective/"
+        },
+        "image": "https://hammadmalik.dev/assets/social-preview-v5.png",
+        "inLanguage": "en",
+        "datePublished": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "@id": "https://hammadmalik.dev/#person",
+          "name": "Hammad Malik",
+          "url": "https://hammadmalik.dev/"
+        }
+      }
+    </script>
+  </head>
+  <body id="top" class="insight-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell bar">
+        <a class="brand" href="/" aria-label="Hammad Malik, home">HM<span>.</span></a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+          </svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <article aria-labelledby="insight-title">
+        <header class="insight-hero">
+          <div class="shell insight-measure">
+            <nav aria-label="Breadcrumb">
+              <a class="insight-breadcrumb" href="/#insights">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5m7-7-7 7 7 7" />
+                </svg>
+                All insights
+              </a>
+            </nav>
+            <h1 id="insight-title">What writing software taught me about testing</h1>
+            <p class="insight-intro">Before moving into quality engineering, I worked on a data analytics platform and built a C# tool for tracking cases. One habit I still use is following a single value from the screen to storage and back.</p>
+            <p class="insight-byline">
+              <span>By <a href="/" rel="author">Hammad Malik</a></span>
+              <time datetime="2026-12-23">December 23, 2026</time>
+            </p>
+          </div>
+        </header>
+        <div class="shell insight-measure insight-content">
+          <section>
+            <h2 id="section-1">Follow the data through a failure</h2>
+            <p>Consider a fictional settings page where a user saves a notification preference and sees the old value after refreshing. Start by reproducing the issue with a test account and recording the submitted value.</p>
+            <p>A development background helps identify useful checkpoints. Inspect whether the request contains the new value, whether the service accepts it and whether a subsequent read returns it. Each observation narrows the next investigation.</p>
+          </section>
+          <section>
+            <h2 id="section-2">Choose a test at the right level</h2>
+            <p>If the request contains the wrong value, inspect how the form maps its state into the request. If the service returns the right value but the page shows the old one, investigate rendering or cached data with the development team.</p>
+            <div class="insight-table">
+              <table aria-labelledby="section-2">
+                <thead><tr><th scope="col">Observation</th><th scope="col">Useful next check</th></tr></thead>
+                <tbody>
+                  <tr><td>Wrong value in request</td><td>Test form-to-request mapping</td></tr>
+                  <tr><td>Correct request, old value on read</td><td>Check persistence and service behavior</td></tr>
+                  <tr><td>Correct read, old value on screen</td><td>Check rendering and cache updates</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2 id="section-3">Share evidence with developers</h2>
+            <p>A useful defect report includes the starting state, steps, expected behavior and the first observed mismatch. Share sanitized request details when they help explain the failure. Discuss the cause with the team and add a focused regression test at the level where the defect can be detected reliably.</p>
+            <p>For this example, I would put the incorrect value and the first place it appeared in the defect report. That gives the developer a specific observation to reproduce, even if my initial guess about the cause is wrong.</p>
+          </section>
+          <nav class="insight-pagination" aria-label="More insights">
+            <a class="insight-next" href="/insights/testing-this-portfolio/">
+              <span>
+                <span class="insight-next-label">Next article</span>
+                <span class="insight-next-title">How I test this portfolio</span>
+              </span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="insight-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="/" aria-label="Hammad Malik, home">HM<span>.</span></a>
+        <p>© <span id="year">2026</span> Hammad Malik</p>
+        <div class="footer-links">
+          <a href="#top">
+            Back to top
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -83,6 +83,80 @@
   line-height: 1.76;
 }
 
+.insight-example,
+.insight-table {
+  margin-top: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.insight-language {
+  display: block;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.insight-example pre {
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 1.2rem);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.insight-example code {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.insight-table {
+  overflow: hidden;
+}
+
+.insight-table table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(0.82rem, 2.4vw, 0.93rem);
+  line-height: 1.55;
+}
+
+.insight-table th,
+.insight-table td {
+  padding: 0.65rem clamp(0.4rem, 2vw, 0.85rem);
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+.insight-table th {
+  background: var(--card);
+  font-weight: 750;
+}
+
+.insight-table td {
+  border-top: 1px solid var(--line);
+}
+
+.insight-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.insight-action:hover {
+  color: var(--ink);
+}
+
 .insight-page .insight-pagination {
   margin-top: clamp(2.6rem, 6vw, 4.2rem);
 }
@@ -122,8 +196,46 @@
 
 .insight-page .insight-next .icon {
   color: var(--blue);
+  flex-shrink: 0;
 }
 
 .insight-page .insight-footer {
   border-top: 1px solid var(--line);
+}
+
+.insight-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  gap: 1.65rem;
+  margin: 1.8rem 0;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.insight-flow li {
+  position: relative;
+  padding: 1rem 0.5rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-align: center;
+  align-content: center;
+}
+.insight-flow li + li::before {
+  content: '→';
+  position: absolute;
+  color: var(--blue);
+  left: -0.85rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 46rem) {
+  .insight-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .insight-flow li + li::before {
+    content: '↓';
+    top: -0.85rem;
+    left: 50%;
+  }
 }

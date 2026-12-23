@@ -50,9 +50,13 @@ function initNavigation() {
       toggle.focus();
     }
   });
-  window.matchMedia('(max-width:60rem)').addEventListener('change', () => {
-    menu.open = false;
-  });
+  // Follow the container query, including when zoom or scrollbar width changes.
+  const closeHiddenMenu = () => {
+    if (menu.open && !menu.getClientRects().length) menu.open = false;
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(closeHiddenMenu).observe(menu);
+  else window.addEventListener('resize', closeHiddenMenu);
+  header.classList.add('nav-ready');
   update();
 }
 
@@ -61,6 +65,7 @@ function initContact(form) {
   const button = form.querySelector('.form-submit');
   const text = button.querySelector('.button-text');
   const recovery = form.querySelector('.recovery');
+  const fallback = recovery.querySelector('.draft-fallback');
   const fields = [...form.querySelectorAll('[required]')];
   let pending = false;
   let uncertain = false;
@@ -72,6 +77,8 @@ function initContact(form) {
 
   for (const field of fields) {
     field.addEventListener('input', () => {
+      fallback.hidden = true;
+      fallback.value = '';
       validate(field);
       field.removeAttribute('aria-invalid');
       if (form.classList.contains('is-success')) {
@@ -83,15 +90,18 @@ function initContact(form) {
   }
 
   form.querySelector('.copy-draft').addEventListener('click', async () => {
+    const draft = fields.map((field) => field.labels[0].textContent + ': ' + field.value).join('\n\n');
     try {
-      const draft = fields
-        .map((field) => field.labels[0].textContent + ': ' + field.value)
-        .join('\n\n');
       await navigator.clipboard.writeText(draft);
+      fallback.hidden = true;
+      fallback.value = '';
       status.textContent = 'Draft copied. You can paste it into your email.';
     } catch {
-      form.elements.message.select();
-      status.textContent = 'Your message is selected. Use your device’s Copy command.';
+      fallback.value = draft;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      status.textContent = 'Your full draft is selected. Use your device’s Copy command.';
     }
   });
 
@@ -111,10 +121,11 @@ function initContact(form) {
     const body = new FormData(form);
     for (const field of fields) body.set(field.name, field.value.trim());
     pending = true;
-    uncertain = false;
     button.disabled = true;
     for (const field of fields) field.readOnly = true;
     recovery.hidden = true;
+    fallback.hidden = true;
+    fallback.value = '';
     form.classList.remove('is-success');
     text.textContent = 'Sending…';
     status.textContent = 'Submitting your message…';
@@ -122,10 +133,34 @@ function initContact(form) {
     const controller = new AbortController();
     const delay = setTimeout(() => {
       status.textContent =
-        'Still waiting for FormSubmit. Your draft is safe here. Please avoid sending it again.';
+        'Still waiting for confirmation. Your draft is safe here. Please avoid sending it again.';
     }, 8000);
-    const timeout = setTimeout(() => controller.abort(), 75000);
+    let deliveryStarted = false;
+    const timeout = setTimeout(() => controller.abort(), 120_000);
     try {
+      const validation = await fetch(form.action, {
+        method: 'POST',
+        body,
+        headers: { Accept: 'application/json' },
+        redirect: 'error',
+        signal: controller.signal,
+        credentials: 'omit',
+      });
+      if (!validation.ok || (await validation.json()).validated !== true) {
+        status.textContent =
+          validation.status === 429
+            ? 'Too many attempts. Wait a minute before retrying or email me directly.'
+            : validation.status === 400
+              ? 'Check your name, email address, subject and message. This attempt was not sent.'
+              : 'Could not validate this attempt. Your draft is still here. Please try again or email me.';
+        recovery.hidden = false;
+        text.textContent = 'Try again';
+        return;
+      }
+      body.set('_subject', 'New portfolio enquiry for Hammad Malik');
+      body.set('_template', 'table');
+      body.set('_captcha', 'false');
+      deliveryStarted = true;
       const response = await fetch(form.dataset.formEndpoint, {
         method: 'POST',
         body,
@@ -134,19 +169,27 @@ function initContact(form) {
         redirect: 'error',
         signal: controller.signal,
       });
+      if (response.status === 429) {
+        status.textContent = 'Too many attempts. Wait a minute before retrying or email me directly.';
+        recovery.hidden = false;
+        text.textContent = 'Try again';
+        return;
+      }
       if (!response.ok) throw new Error('Unconfirmed request');
       const result = await response.json();
       if (result?.success !== true && result?.success !== 'true') {
         throw new Error('Acceptance not confirmed');
       }
       form.reset();
+      uncertain = false;
       form.classList.add('is-success');
       status.textContent = 'FormSubmit accepted your message. Thank you for getting in touch.';
       text.textContent = 'Send message';
     } catch {
-      uncertain = true;
-      status.textContent =
-        'Delivery is unconfirmed. Your draft is still here. The message may already have arrived. You can copy it or email me directly.';
+      if (deliveryStarted) uncertain = true;
+      status.textContent = !deliveryStarted
+        ? 'This attempt could not be validated. Your draft is still here.'
+        : 'Delivery is unconfirmed. Your draft is still here. The message may already have arrived. You can copy it or email me directly.';
       text.textContent = 'Try again';
       recovery.hidden = false;
     } finally {

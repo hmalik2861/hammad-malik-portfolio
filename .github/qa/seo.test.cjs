@@ -31,7 +31,10 @@ function sitemapURLs() {
     m[1].trim(),
   );
   assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URL');
-  assert.equal(urls.length, 6, 'homepage and five articles');
+  const slugs = ['existing', 'new'].flatMap((file) =>
+    JSON.parse(read('.github/site/' + file + '.json')).map((a) => a.slug),
+  );
+  assert.deepEqual(urls, [site, ...slugs.map((slug) => site + 'insights/' + slug + '/')]);
   assert.ok(urls.includes(site));
   for (const url of urls.filter((u) => u !== site)) {
     assert.match(url, /^https:\/\/hammadmalik\.dev\/insights\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/);
@@ -50,7 +53,7 @@ function hasType(node, type) {
   return [node?.['@type']].flat().includes(type);
 }
 
-test('robots and sitemap advertise six deployable canonical pages', () => {
+test('robots and sitemap advertise all published canonical pages', () => {
   const robots = read('robots.txt');
   assert.match(robots, /^Sitemap:\s*https:\/\/hammadmalik\.dev\/sitemap\.xml\s*$/im);
   for (const url of sitemapURLs()) assert.ok(fs.existsSync(path.join(root, fileFor(url))), url);
@@ -176,8 +179,14 @@ test('homepage exposes experience, certifications and profile expertise', () => 
   const credentials = person.hasCredential
     .filter((c) => hasType(c, 'EducationalOccupationalCredential'))
     .map((c) => c.name);
-  for (const term of [/ISTQB.*Certified Tester Foundation Level/i, /IREB.*Requirements Engineering/i]) {
-    assert.ok(credentials.some((name) => term.test(name)), 'Missing credential ' + term);
+  for (const term of [
+    /ISTQB.*Certified Tester Foundation Level/i,
+    /IREB.*Requirements Engineering/i,
+  ]) {
+    assert.ok(
+      credentials.some((name) => term.test(name)),
+      'Missing credential ' + term,
+    );
   }
 });
 

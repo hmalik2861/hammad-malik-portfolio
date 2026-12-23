@@ -23,7 +23,7 @@ test.after(async () => {
 });
 
 // A virtual site with no network passthrough. Even native POSTs cannot leave the test browser.
-async function open(t, options = {}, responder) {
+async function open(t, options = {}, responder, gate) {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
     reducedMotion: 'reduce',
@@ -44,18 +44,23 @@ async function open(t, options = {}, responder) {
     const req = r.request(),
       url = new URL(req.url());
     if (req.method() === 'POST') {
+      if (req.url() === base + 'api/contact') {
+        if (gate) return gate(r);
+        assert.doesNotMatch(req.postData(), /name="_captcha"/);
+        return r.fulfill({ json: { validated: true } });
+      }
       posts.push(req.url());
       if (req.url() === target && responder) return responder(r, posts);
       problems.push('Unexpected submission: ' + req.url());
       return r.abort();
     }
-    if (req.method() === 'OPTIONS' && url.origin === 'https://formsubmit.co')
+    if (req.method() === 'OPTIONS' && req.url() === target)
       return r.fulfill({
         status: 204,
         headers: {
           'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Methods': 'POST',
           'Access-Control-Allow-Headers': '*',
+          'Access-Control-Allow-Methods': 'POST',
         },
       });
     if (req.method() === 'GET' && url.origin === new URL(base).origin) {
@@ -100,10 +105,7 @@ test('HTML parses, links resolve, social metadata, domain, QR and PDF agree', as
   assert.equal(await page.locator('[name="twitter:image"]').getAttribute('content'), card);
   assert.ok(card.startsWith(site + 'assets/'));
   assert.equal(await page.locator('#contact-form').getAttribute('data-form-endpoint'), target);
-  assert.equal(
-    await page.locator('#contact-form').getAttribute('action'),
-    target.replace('ajax/', ''),
-  );
+  assert.equal(await page.locator('#contact-form').getAttribute('action'), '/api/contact');
   assert.equal(await page.locator('a[href="mailto:hammad2861@gmail.com"]').count(), 4);
   assert.equal(await page.locator('.story').count(), 2);
   for (const key of [card.slice(site.length), 'assets/qr-hammadmalik-dev.png']) {
@@ -114,7 +116,15 @@ test('HTML parses, links resolve, social metadata, domain, QR and PDF agree', as
 });
 test('all sections track scroll, back to top and mobile keyboard work', async (t) => {
   const { page } = await open(t);
-  for (const id of ['work', 'experience', 'skills', 'education', 'certifications', 'insights', 'contact']) {
+  for (const id of [
+    'work',
+    'experience',
+    'skills',
+    'education',
+    'certifications',
+    'insights',
+    'contact',
+  ]) {
     await page.locator('.desktop-nav a[href="#' + id + '"]').click();
     await page.waitForSelector('.desktop-nav a[href="#' + id + '"][aria-current="location"]');
     assert.ok(
@@ -145,7 +155,9 @@ test('all sections track scroll, back to top and mobile keyboard work', async (t
 });
 test('18 responsive widths and first screen actions', async (t) => {
   const { page } = await open(t);
-  for (const width of [320, 360, 375, 390, 414, 540, 541, 600, 760, 761, 768, 820, 960, 961, 1024, 1121, 1280, 1440]) {
+  for (const width of [
+    320, 360, 375, 390, 414, 540, 541, 600, 760, 761, 768, 820, 960, 961, 1024, 1121, 1280, 1440,
+  ]) {
     await page.setViewportSize({ width, height: 844 });
     const size = await page.evaluate(() => [
       innerWidth,
@@ -214,6 +226,24 @@ test('content, links and menu work without scripts', async (t) => {
   assert.match(await page.locator('.email-address').textContent(), /hammad2861@gmail\.com/);
   await page.locator('.menu-toggle').click();
   assert.ok(await page.locator('.mobile-nav a').first().isVisible());
+  await page.locator('.mobile-nav [href="#experience"]').click();
+  await page.waitForURL(base + '#experience');
+  // The page has no script timers. Poll from Node until native smooth scrolling settles.
+  const heading = page.locator('#experience h2');
+  const uncovered = () =>
+    heading.evaluate((title) => {
+      const box = title.getBoundingClientRect();
+      return (
+        box.top >= 0 &&
+        box.top < 200 &&
+        title.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2))
+      );
+    });
+  const deadline = Date.now() + 5000;
+  while (Date.now() < deadline && !(await uncovered())) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  assert.ok(await uncovered(), 'The opened menu must not cover Experience');
 });
 test('dark is the default and explicit theme choices persist', async (t) => {
   const { page } = await open(t, { colorScheme: 'light' });
@@ -343,7 +373,7 @@ test('slow response blocks a second submission and times out safely', async (t) 
   await page.locator('form').evaluate((f) => f.requestSubmit());
   await page.clock.fastForward(9000);
   assert.match(await page.locator('#form-status').textContent(), /waiting/);
-  await page.clock.fastForward(76000);
+  await page.clock.fastForward(121_000);
   await page.waitForSelector('.copy-draft');
   assert.deepEqual(posts, [target]);
   assert.equal(await page.locator('#message').inputValue(), 'My draft');
@@ -388,3 +418,77 @@ test('automated accessibility checks on desktop and phone in both themes', async
     }
   }
 });
+
+test('mobile menu follows the CSS breakpoint and the phone loads a small portrait', async (t) => {
+  const { page } = await open(t, { viewport: { width: 390, height: 844 } });
+  assert.match(
+    await page.locator('.portrait img').evaluate((i) => i.currentSrc),
+    /portrait-160\.webp$/,
+  );
+  await page.locator('.menu-toggle').click();
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.waitForFunction(() => !document.querySelector('.menu').open);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.locator('.mobile-nav').isVisible(), false);
+});
+test('Copy draft exposes all four fields if clipboard permission is denied', async (t) => {
+  const { page, posts } = await open(t, {}, (r) => fake(r, {}, 502));
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }),
+  );
+  await fill(page);
+  await send(page);
+  await page.locator('.copy-draft').click();
+  const box = page.locator('.draft-fallback');
+  const draft = await box.inputValue();
+  for (const field of ['Local tester', 'qa@example.com', 'Offline', 'My draft'])
+    assert.ok(draft.includes(field));
+  assert.ok(await box.evaluate((e) => e.selectionStart === 0 && e.selectionEnd === e.value.length));
+  await page.locator('#subject').fill('Edited');
+  assert.equal(await box.isVisible(), false);
+  assert.deepEqual(posts, [target]);
+});
+test('a rate-limited retry preserves the prior duplicate-send warning', async (t) => {
+  const { page, posts } = await open(t, {}, (r, requests) =>
+    fake(r, { success: false }, requests.length === 1 ? 502 : 429),
+  );
+  await fill(page);
+  await send(page);
+  await page.locator('.copy-draft').waitFor();
+  page.once('dialog', (dialog) => dialog.accept());
+  await send(page);
+  await page.getByText(/Wait a minute/).waitFor();
+  let warned = false;
+  page.once('dialog', (dialog) => {
+    warned = true;
+    return dialog.dismiss();
+  });
+  await send(page);
+  assert.ok(warned);
+  assert.deepEqual(posts, [target, target]);
+});
+test('rate limit retains the draft and explains how to retry', async (t) => {
+  const { page, posts } = await open(t, {}, (r) => fake(r, { success: false }, 429));
+  await fill(page);
+  await send(page);
+  await page.locator('.copy-draft').waitFor();
+  assert.match(await page.locator('#form-status').innerText(), /Wait a minute/);
+  assert.equal(await page.locator('#message').inputValue(), 'My draft');
+  assert.deepEqual(posts, [target]);
+});
+
+for (const [reason, response] of [
+  ['rate limit', { status: 429 }],
+  ['validation failure', { status: 400 }],
+  ['unexpected JSON', { json: { success: true } }],
+  ['temporary error', { status: 503 }],
+]) {
+  test('validation stops delivery on ' + reason, async (t) => {
+    const { page, posts } = await open(t, {}, undefined, (r) => r.fulfill(response));
+    await fill(page);
+    await send(page);
+    await page.locator('.copy-draft').waitFor();
+    assert.equal(await page.locator('#message').inputValue(), 'My draft');
+    assert.deepEqual(posts, []);
+  });
+}
