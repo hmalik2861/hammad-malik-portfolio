@@ -140,6 +140,47 @@ test('each page has unique metadata, valid structured data and resolvable local 
   }
 });
 
+test('homepage exposes experience, certifications and profile expertise', () => {
+  const nodes = documentFor('index.html');
+  function visibleText(node) {
+    if (
+      ['script', 'style', 'template', 'noscript'].includes(node.tagName) ||
+      attr(node, 'hidden') !== undefined ||
+      attr(node, 'aria-hidden') === 'true'
+    )
+      return '';
+    return node.nodeName === '#text' ? node.value : (node.childNodes || []).map(visibleText).join(' ');
+  }
+  for (const [id, terms] of [
+    [
+      'experience',
+      [/Security\s+Champions/i, /SSDLC/i, /Cypress/i, /Playwright/i, /proof[\s-]+of[\s-]+concept/i],
+    ],
+    ['certifications', [/ISTQB/i, /Certified\s+Tester\s+Foundation\s+Level/i, /CTFL/i, /IREB/i]],
+  ]) {
+    const section = nodes.find((n) => attr(n, 'id') === id);
+    assert.ok(section, 'Missing section ' + id);
+    const text = visibleText(section).replace(/\s+/g, ' ');
+    for (const term of terms) assert.match(text, term, id + ' missing ' + term);
+  }
+  const schemas = nodes
+    .filter((n) => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json')
+    .flatMap((n) => schemaNodes(JSON.parse(contents(n))));
+  const profile = schemas.find((n) => hasType(n, 'ProfilePage'));
+  assert.ok(hasType(profile?.mainEntity, 'Person'));
+  const person = profile.mainEntity;
+  const expertise = person.knowsAbout.join(' ');
+  for (const term of [/Playwright/i, /Cypress/i, /security requirements/i, /SSDLC/i]) {
+    assert.match(expertise, term);
+  }
+  const credentials = person.hasCredential
+    .filter((c) => hasType(c, 'EducationalOccupationalCredential'))
+    .map((c) => c.name);
+  for (const term of [/ISTQB.*Certified Tester Foundation Level/i, /IREB.*Requirements Engineering/i]) {
+    assert.ok(credentials.some((name) => term.test(name)), 'Missing credential ' + term);
+  }
+});
+
 test('articles render without overflow or accessibility violations on desktop and phone', async (t) => {
   const engine = process.env.QA_BROWSER || 'chromium';
   const browser = await { chromium, firefox, webkit }[engine].launch({
