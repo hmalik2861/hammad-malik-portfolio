@@ -702,6 +702,34 @@ details[open] summary .icon {
   display: grid;
   grid-template-columns: 40% 1fr;
 }
+.insight-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.insight-links li + li {
+  border-top: 1px solid var(--line);
+}
+.insight-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  font-weight: 720;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+}
+.insight-links a span,
+.insight-links a:hover {
+  color: var(--blue);
+}
+.insight-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#insights,
 #certifications {
   border-top: 1px solid var(--line);
 }

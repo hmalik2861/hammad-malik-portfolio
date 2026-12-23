@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1420" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content="Learn to isolate a software defect and write a reproducible report with clear steps, expected behavior and evidence."
+    />
+    <meta name="author" content="Hammad Malik" />
+    <link rel="canonical" href="https://hammadmalik.dev/insights/reproducing-software-defects/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to reproduce a bug that depends on timing | Hammad Malik" />
+    <meta
+      property="og:description"
+      content="Learn to isolate a software defect and write a reproducible report with clear steps, expected behavior and evidence."
+    />
+    <meta property="og:url" content="https://hammadmalik.dev/insights/reproducing-software-defects/" />
+    <meta property="og:site_name" content="Hammad Malik" />
+    <meta property="og:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev."
+    />
+    <meta property="article:published_time" content="2026-12-23" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="How to reproduce a bug that depends on timing | Hammad Malik"
+    />
+    <meta
+      name="twitter:description"
+      content="Learn to isolate a software defect and write a reproducible report with clear steps, expected behavior and evidence."
+    />
+    <meta
+      name="twitter:url"
+      content="https://hammadmalik.dev/insights/reproducing-software-defects/"
+    />
+    <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>How to reproduce a bug that depends on timing | Hammad Malik</title>
+    <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=7" />
+    <link rel="stylesheet" href="/insights/article.css?v=1" />
+    <script src="/script.js?v=6"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to reproduce a bug that depends on timing",
+        "description": "Learn to isolate a software defect and write a reproducible report with clear steps, expected behavior and evidence.",
+        "url": "https://hammadmalik.dev/insights/reproducing-software-defects/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hammadmalik.dev/insights/reproducing-software-defects/"
+        },
+        "image": "https://hammadmalik.dev/assets/social-preview-v5.png",
+        "inLanguage": "en",
+        "datePublished": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "@id": "https://hammadmalik.dev/#person",
+          "name": "Hammad Malik",
+          "url": "https://hammadmalik.dev/"
+        }
+      }
+    </script>
+  </head>
+  <body id="top" class="insight-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell bar">
+        <a class="brand" href="/" aria-label="Hammad Malik, home">HM<span>.</span></a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
+          <svg
+            class="icon moon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+          </svg>
+          <svg
+            class="icon sun"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <article aria-labelledby="insight-title">
+        <header class="insight-hero">
+          <div class="shell insight-measure">
+            <nav aria-label="Breadcrumb">
+              <a class="insight-breadcrumb" href="/#insights">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M19 12H5m7-7-7 7 7 7" />
+                </svg>
+                All insights
+              </a>
+            </nav>
+            <h1 id="insight-title">How to reproduce a bug that depends on timing</h1>
+            <p class="insight-intro">
+              A shopper types “red” and then “red shoes.” The page briefly shows shoes before switching
+              back to all red products. The search box still says “red shoes.” What would a developer
+              need to see to reproduce the bug?
+            </p>
+            <p class="insight-byline">
+              <span>By <a href="/" rel="author">Hammad Malik</a></span>
+              <time datetime="2026-12-23">December 23, 2026</time>
+            </p>
+          </div>
+        </header>
+        <div class="shell insight-measure insight-content">
+          <section>
+            <h2>Reduce the sequence</h2>
+            <p>
+              Start with an empty search field. Enter “red” and send the second query, “red shoes,”
+              while the first request is still in progress. In a test environment, delay the first
+              response so it arrives last. Record which results appear after each response.
+            </p>
+            <p>
+              Repeat the sequence with slower network conditions in a test environment if timing seems
+              relevant. Change one condition at a time. If the issue only occurs with overlapping
+              requests, include that detail and the order in which responses finish. Remove unrelated
+              navigation from the steps until the shortest reliable sequence remains.
+            </p>
+          </section>
+          <section>
+            <h2>Capture evidence safely</h2>
+            <p>
+              Include the application version, browser or device, environment and a short set of
+              numbered steps. State the expected result separately from the actual result. Attach a
+              screenshot or a sanitized network trace when it clarifies the mismatch.
+            </p>
+            <p>
+              Remove tokens, personal information and other sensitive values from attachments. If
+              reproduction is intermittent, describe the conditions under which it occurred and note
+              what remains unknown. Include the effect on the user, such as selecting an item from
+              results that no longer match the search.
+            </p>
+            <p>
+              Try the report title “Earlier search results replace the latest results when responses
+              arrive out of order.” To check the fix, repeat the test in both response orders. In each
+              case, the results should match the latest search.
+            </p>
+          </section>
+          <nav class="insight-pagination" aria-label="More insights">
+            <a class="insight-next" href="/insights/industrial-software-testing/">
+              <span>
+                <span class="insight-next-label">Next article</span>
+                <span class="insight-next-title"
+                  >Testing industrial software when sensor data goes stale</span
+                >
+              </span>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="insight-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="/" aria-label="Hammad Malik, home">HM<span>.</span></a>
+        <p>© <span id="year">2026</span> Hammad Malik</p>
+        <div class="footer-links">
+          <a href="#top">
+            Back to top
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -2,7 +2,7 @@
   "name": "portfolio-checks",
   "private": true,
   "scripts": {
-    "test": "node --test portfolio.test.cjs"
+    "test": "node --test portfolio.test.cjs seo.test.cjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",
