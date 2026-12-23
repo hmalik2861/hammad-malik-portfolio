@@ -25,7 +25,7 @@
   --haze: #e2ebff;
   --glass: #fafbf9ed;
   --release-art: #cad8ff, #e4ecff;
-  --sensor-art: #aee4d9, #d9f3ee;
+  --cloud-art: #aee4d9, #d9f3ee;
   color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 82px;
@@ -43,7 +43,7 @@
   --haze: #182e54;
   --glass: #0e1420ed;
   --release-art: #334d86, #172743;
-  --sensor-art: #205058, #112c38;
+  --cloud-art: #205058, #112c38;
   color-scheme: dark;
 }
 *,
@@ -572,8 +572,8 @@ h1 em {
   height: auto;
   background: radial-gradient(ellipse 50% 69% at 47% 49%, var(--release-art));
 }
-.story .sensor-art {
-  background: radial-gradient(ellipse 49% 66% at 52% 53%, var(--sensor-art));
+.story .cloud-art {
+  background: radial-gradient(ellipse 49% 66% at 52% 53%, var(--cloud-art));
 }
 .story-copy {
   padding: clamp(1.4rem, 2.4vw, 2.3rem);

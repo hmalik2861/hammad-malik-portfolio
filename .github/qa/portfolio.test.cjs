@@ -268,6 +268,14 @@ test('case study disclosures work with the keyboard and editorial content is pre
     assert.equal(await details.evaluate((e) => e.open), false);
   }
   assert.equal(await page.locator('.experience-item').count(), 7);
+  assert.deepEqual(
+    (await page.locator('#work .story .meta span:first-child').allTextContents()).map((s) => s.trim()),
+    ['Uhlmann Pac-Systeme', 'CloudPlex'],
+  );
+  assert.equal(await stories.nth(1).locator('img').getAttribute('src'), 'assets/cloud-deployment.svg');
+  for (const name of ['Hays', 'trackle GmbH']) {
+    assert.ok(await page.locator('.experience-item h3').filter({ hasText: name }).count());
+  }
   assert.equal(await page.locator('#about').count(), 1);
   assert.equal(await page.locator('#values').count(), 1);
 });

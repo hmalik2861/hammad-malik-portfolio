@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="255" viewBox="0 0 600 255" fill="none">
+  <defs>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#68B6A8" opacity=".34"/>
+    </pattern>
+    <linearGradient id="cloud-face" x1="258" y1="68" x2="332" y2="188" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#EBF9F5"/>
+    </linearGradient>
+    <linearGradient id="cloud-edge" x1="236" y1="75" x2="363" y2="191" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9E0D6"/>
+      <stop offset="1" stop-color="#82BFAF"/>
+    </linearGradient>
+    <linearGradient id="upload" x1="12" y1="6" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F9F4"/>
+      <stop offset="1" stop-color="#C3EDE2"/>
+    </linearGradient>
+    <linearGradient id="rack-face" x1="10" y1="0" x2="95" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#DEF2ED"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="10" stdDeviation="10" flood-color="#146654" flood-opacity=".19"/>
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#146654" flood-opacity=".09"/>
+    </filter>
+    <path id="cloud" d="M239 178a39 39 0 0 1-3-78 62 62 0 0 1 118-10 45 45 0 0 1 6 88H239Z"/>
+    <g id="server-rack">
+      <rect x="4" y="5" width="102" height="91" rx="13" fill="#8ABFB3"/>
+      <rect x=".5" y=".5" width="101" height="90" rx="12.5" fill="url(#rack-face)" stroke="#98CABC"/>
+      <g fill="#203D43">
+        <rect x="9" y="10" width="84" height="20" rx="5"/>
+        <rect x="9" y="35" width="84" height="20" rx="5"/>
+        <rect x="9" y="60" width="84" height="20" rx="5"/>
+      </g>
+      <path d="M21 20h19m-19 25h19m-19 25h19" stroke="#92B7B1" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M46 20h5m-5 25h5m-5 25h5" stroke="#60857F" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#88C7BA">
+        <circle cx="72" cy="20" r="2.5"/>
+        <circle cx="72" cy="45" r="2.5"/>
+        <circle cx="72" cy="70" r="2.5"/>
+      </g>
+      <g fill="#6DDBC0">
+        <circle cx="82" cy="20" r="2.5"/>
+        <circle cx="82" cy="45" r="2.5"/>
+        <circle cx="82" cy="70" r="2.5"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h600v255H0z"/>
+  <g stroke="#86C8B9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6">
+    <path d="M56 96h97a23 23 0 0 0 23-23v-5a23 23 0 0 1 23-23h36"/>
+    <path d="M164 151h49m181-28h41" stroke="#4EAD98" stroke-width="2.5"/>
+    <path d="M126 184v13a19 19 0 0 0 19 19h309a20 20 0 0 0 20-20v-38"/>
+    <path d="M394 64h99a22 22 0 0 1 22 22v63a21 21 0 0 0 21 21h15"/>
+  </g>
+  <g fill="#EFFAF7" stroke="#6EBCAB" stroke-width="2">
+    <circle cx="55" cy="96" r="4.5"/>
+    <circle cx="236" cy="45" r="3.5"/>
+    <circle cx="394" cy="64" r="4"/>
+    <circle cx="553" cy="170" r="4.5"/>
+    <circle cx="205" cy="216" r="4.5"/>
+    <circle cx="395" cy="216" r="4.5"/>
+  </g>
+  <use href="#server-rack" x="72" y="106" filter="url(#shadow)"/>
+  <use href="#server-rack" x="426" y="75" filter="url(#shadow)"/>
+  <g filter="url(#shadow)">
+    <use href="#cloud" x="2" y="8" fill="url(#cloud-edge)" stroke="#83BDAF"/>
+    <use href="#cloud" fill="url(#cloud-face)" stroke="#92C5B7" stroke-width="1.25"/>
+    <path d="M243 100a55 55 0 0 1 71-45m-94 65a30 30 0 0 0 20 52h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(267 90)">
+    <rect x=".5" y=".5" width="65" height="65" rx="22.5" fill="url(#upload)" stroke="#AEDDD0"/>
+    <path d="M33 42V20m-10 10 10-10 10 10m-21 17v3h22v-3" stroke="#178473" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
