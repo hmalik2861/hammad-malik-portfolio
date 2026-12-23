@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Warehouse inventory</title>
+  </head>
+  <body>
+    <h1>Warehouse inventory</h1>
+    <label for="filter">Search inventory</label>
+    <input id="filter" type="search">
+    <p role="status">3 matching items</p>
+    <table>
+      <caption>Spare parts</caption>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">In stock</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Pressure gauge</th><td>12</td></tr>
+        <tr><th scope="row">Thermal probe</th><td>8</td></tr>
+        <tr><th scope="row">Flow meter</th><td>4</td></tr>
+      </tbody>
+    </table>
+    <script>
+      const filter = document.querySelector('#filter');
+      const rows = [...document.querySelectorAll('tbody tr')];
+      const status = document.querySelector('[role="status"]');
+
+      filter.addEventListener('input', () => {
+        const search = filter.value.trim().toLowerCase();
+        let matches = 0;
+        for (const row of rows) {
+          const part = row.querySelector('th').textContent.toLowerCase();
+          row.hidden = !part.includes(search);
+          if (!row.hidden) matches++;
+        }
+        status.textContent = matches === 1 ? '1 matching item' : `${matches} matching items`;
+      });
+    </script>
+  </body>
+</html>

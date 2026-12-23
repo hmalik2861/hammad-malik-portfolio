@@ -25,6 +25,16 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm audit --audit-level=high --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: node ../site/build.cjs --check
+      - run: node --test ../contact/contact.test.cjs
+      - run: node --test ../../examples/*.test.cjs
       - run: npm test
       - run: QA_BROWSER=firefox npm test
       - run: QA_BROWSER=webkit npm test
+      - name: Run the Cypress side of the migration example
+        working-directory: examples/cypress-to-playwright
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm audit --audit-level=high --ignore-scripts
+          npx --no-install cypress install
+          npm test

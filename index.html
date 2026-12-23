@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; upgrade-insecure-requests"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +12,7 @@
     <meta name="robots" content="index, follow" />
     <meta
       name="description"
-      content="Hammad Malik is a software quality engineer in Neu-Ulm, Germany, with 10+ years in software engineering across test automation, connected devices and cloud systems."
+      content="Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore 10+ years in software engineering, industrial testing, automation and secure development."
     />
     <meta name="author" content="Hammad Malik" />
     <meta property="og:site_name" content="Hammad Malik" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="Hammad Malik | Software Quality Engineer in Germany" />
     <meta
       property="og:description"
-      content="Hammad Malik is a software quality engineer in Neu-Ulm, Germany, with 10+ years in software engineering across test automation, connected devices and cloud systems."
+      content="Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore 10+ years in software engineering, industrial testing, automation and secure development."
     />
     <link rel="canonical" href="https://hammadmalik.dev/" />
     <meta property="og:url" content="https://hammadmalik.dev/" />
@@ -40,7 +40,7 @@
     <meta name="twitter:title" content="Hammad Malik | Software Quality Engineer in Germany" />
     <meta
       name="twitter:description"
-      content="Hammad Malik is a software quality engineer in Neu-Ulm, Germany, with 10+ years in software engineering across test automation, connected devices and cloud systems."
+      content="Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore 10+ years in software engineering, industrial testing, automation and secure development."
     />
     <meta name="twitter:url" content="https://hammadmalik.dev/" />
     <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
@@ -49,8 +49,8 @@
     <title>Hammad Malik | Software Quality Engineer in Germany</title>
     <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=8" />
-    <script src="script.js?v=6"></script>
+    <link rel="stylesheet" href="styles.css?v=a072d71eaf88" />
+    <script src="script.js?v=1da17cdaea78"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -58,7 +58,7 @@
         "@id": "https://hammadmalik.dev/#profile",
         "url": "https://hammadmalik.dev/",
         "name": "Hammad Malik | Software Quality Engineer in Germany",
-        "description": "Hammad Malik is a software quality engineer in Neu-Ulm, Germany, with 10+ years in software engineering across test automation, connected devices and cloud systems.",
+        "description": "Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore 10+ years in software engineering, industrial testing, automation and secure development.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
@@ -74,7 +74,7 @@
           "url": "https://hammadmalik.dev/",
           "image": "https://hammadmalik.dev/assets/profile-photo.jpg",
           "jobTitle": "Software Quality Engineer",
-          "description": "Hammad Malik is a software quality engineer in Neu-Ulm, Germany, with 10+ years in software engineering across test automation, connected devices and cloud systems.",
+          "description": "Hammad Malik, software quality engineer in Neu-Ulm, Germany. Explore 10+ years in software engineering, industrial testing, automation and secure development.",
           "worksFor": {
             "@type": "Organization",
             "name": "Uhlmann Pac-Systeme"
@@ -140,20 +140,11 @@
           <a href="#education" class="nav-link">Education</a>
           <a href="#certifications" class="nav-link">Credentials</a>
           <a href="#insights" class="nav-link">Insights</a>
-          <a href="#contact" class="nav-link header-contact"
-            >Let’s talk
-            <svg
-              class="icon out"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg
-          ></a>
+          <a href="#contact" class="nav-link header-contact">Let’s talk
+            <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
         </nav>
         <div class="utilities">
           <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
@@ -226,8 +217,8 @@
             <h1 id="hero-title">Hammad <em>Malik.</em></h1>
             <p class="hero-role">Software Quality Engineer</p>
             <p class="hero-summary">
-              I help teams decide what’s ready to ship. I test production-line software, automate
-              release checks and help define security requirements.
+              I’ve spent 10+ years building and testing software. Today I test industrial systems,
+              help move tests from Cypress to Playwright and define security requirements with my team.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#contact"
@@ -300,13 +291,15 @@
           </div>
           <div class="hero-portrait-col">
             <div class="portrait">
-              <img
-                src="assets/profile-photo.jpg"
-                width="1063"
-                height="1480"
-                alt="Hammad Malik"
-                fetchpriority="high"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/portrait-160.webp 160w, assets/portrait-320.webp 320w, assets/portrait-480.webp 480w, assets/portrait-880.webp 880w"
+                  sizes="(max-width: 47.5rem) clamp(70px, 19vw, 106px), (max-width: 70rem) 34vw, min(31vw, 412px)"
+                />
+                <img src="assets/profile-photo.jpg" width="1063" height="1480"
+                  alt="Hammad Malik" fetchpriority="high" />
+              </picture>
             </div>
             <svg class="spark" aria-hidden="true" viewBox="0 0 80 80">
               <path d="M38 5Q39 40 73 41Q39 43 38 78Q36 43 2 41Q36 39 38 5Z" />
@@ -339,10 +332,10 @@
               <img width="600" height="255" src="assets/release-flow.svg?v=5" alt="" />
               <div class="story-copy">
                 <div class="meta"><span>Uhlmann Pac-Systeme</span><span>Software QA</span></div>
-                <h3>From defect to verified fix</h3>
+                <h3>Testing production-line software</h3>
                 <p>
-                  When a production-line test fails, I work with developers to reproduce the
-                  problem, isolate its cause and verify the fix.
+                  At Uhlmann, I plan release tests, help migrate automated checks from Cypress
+                  to Playwright and introduce security requirements through Security Champions.
                 </p>
                 <details>
                   <summary>
@@ -360,12 +353,16 @@
                       <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
                   </summary>
-                  <p>
-                    I plan manual and automated tests with the development team. For each defect,
-                    I record the steps, the expected result and what actually happened. I repeat
-                    those steps on the updated build to check the fix.
-                  </p>
-                  <p class="tool-list">Test planning · Automation · Defect analysis</p>
+                  <p><strong>Release decisions.</strong> When a test fails, I record the expected
+                    and actual behavior, reproduce the failure with a developer and repeat the same
+                    steps on the updated build. That gives the team evidence for closing the defect.</p>
+                  <p><strong>Automation.</strong> I contribute to the Playwright proof of concept
+                    and the ongoing migration of existing Cypress tests. The example below shows how
+                    I would compare a test in both frameworks.</p>
+                  <p><strong>Security.</strong> As part of the in-house Security Champions initiative,
+                    I help my team bring security requirements into our development process and adopt
+                    secure software development life cycle (SSDLC) practices.</p>
+                  <p class="tool-list"><a href="/insights/playwright-migration/">Compare a Cypress and Playwright test →</a></p>
                 </details>
               </div>
             </article>
@@ -379,10 +376,10 @@
               />
               <div class="story-copy">
                 <div class="meta"><span>CloudPlex</span><span>Cloud automation</span></div>
-                <h3>Azure and AWS rollouts</h3>
+                <h3>Repeatable cloud deployments</h3>
                 <p>
-                  I helped clients move applications from on-premises servers to the cloud and
-                  automated deployments across Windows and Linux.
+                  At CloudPlex, I automated Azure and AWS deployments across Windows and Linux
+                  and trained client teams to run the process themselves.
                 </p>
                 <details>
                   <summary>
@@ -400,15 +397,32 @@
                       <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
                   </summary>
-                  <p>
-                    I wrote Bash and PowerShell scripts for virtual machines and used Jenkins and Chef
-                    to make deployments repeatable. I also ran health checks, documented the steps and
-                    trained client teams to deploy their own applications.
-                  </p>
-                  <p class="tool-list">Azure · AWS · Jenkins · Chef · Bash · PowerShell</p>
+                  <p><strong>Migration.</strong> Moving applications from on-premises servers
+                    meant setting up virtual machines and configuring the network, load balancing
+                    and firewall rules for each environment.</p>
+                  <p><strong>Automation.</strong> I wrote Bash and PowerShell scripts for the
+                    virtual machines and used Jenkins, Chef and the CloudPlex platform to automate
+                    deployments. I also checked application health after deployment.</p>
+                  <p><strong>Handover.</strong> I documented the deployment steps and trained
+                    client operations teams. They had a repeatable procedure for deploying
+                    applications and checking that the services were running.</p>
+                  <p class="tool-list"><a href="/insights/cloud-deployments/">See a post-deployment checklist →</a></p>
                 </details>
               </div>
             </article>
+          </div>
+          <div class="examples" aria-labelledby="example-title">
+            <h3 id="example-title">Engineering examples</h3>
+            <p>Explore these independent projects on GitHub. Each runs locally with sample data.</p>
+            <ul class="example-list">
+              <li><a href="https://github.com/hmalik2861/hammad-malik-portfolio/tree/main/examples/playwright-framework">Playwright framework <span aria-hidden="true">↗</span></a>
+                <p>Explore reusable test setup, browser checks and failure reporting.</p></li>
+              <li><a href="https://github.com/hmalik2861/hammad-malik-portfolio/tree/main/examples/cypress-to-playwright">Cypress to Playwright <span aria-hidden="true">↗</span></a>
+                <p>Follow one order from Pending to Shipped in both frameworks.</p></li>
+              <li><a href="https://github.com/hmalik2861/hammad-malik-portfolio/tree/main/examples/sensor-simulator">Industrial sensor simulator <span aria-hidden="true">↗</span></a>
+                <p>Replay delayed readings and verify exactly when data goes stale.</p></li>
+            </ul>
+            <a class="qa-link" href="/insights/testing-this-portfolio/">How I test this portfolio →</a>
           </div>
         </div>
       </section>
@@ -432,9 +446,9 @@
               <h3>Uhlmann Pac-Systeme</h3>
               <p class="position">Software Quality Engineer</p>
               <p>
-                I joined the in-house team after consulting on the project. I’m contributing to
-                the Playwright proof of concept and helping move our automated tests from
-                Cypress to Playwright.
+                I joined the in-house team after consulting on the project. I work with developers
+                to reproduce defects in production-line software and verify fixes. I also contribute
+                to the Playwright proof of concept and the migration from Cypress to Playwright.
               </p>
               <p>
                 Through our Security Champions initiative, I’m helping the team introduce security
@@ -532,12 +546,31 @@
                 <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Zm-4 10 3 3 5-6" />
               </svg>
               <div>
-                <h3>Test engineering</h3>
-                <p>
-                  I choose what to automate by looking at release risk and which checks the team runs
-                  most often.
-                </p>
+                <h3>Quality engineering</h3>
+                <p>I prioritize release risks, design manual tests and trace failures from the first report to a verified fix.</p>
+                <p class="tools">Test planning, regression testing, Polarion, Jira</p>
+              </div>
+            </article>
+            <article>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 12l5 2.5-5 2.5z"/>
+              </svg>
+              <div>
+                <h3>Test automation</h3>
+                <p>I automate repeatable checks and help move browser tests from Cypress to Playwright.</p>
                 <p class="tools">Playwright, Cypress, Selenium, Vitest, Postman</p>
+              </div>
+            </article>
+            <article>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>
+              </svg>
+              <div>
+                <h3>Secure development</h3>
+                <p>I help my team define security requirements and introduce them into everyday development work.</p>
+                <p class="tools">Security Champions, SSDLC, requirements engineering</p>
               </div>
             </article>
             <article>
@@ -573,7 +606,7 @@
                 <path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5.5A4.8 4.8 0 0 1 18 19Z" />
               </svg>
               <div>
-                <h3>Cloud delivery</h3>
+                <h3>Cloud and DevOps</h3>
                 <p>
                   I automate deployments and check application health across Windows and Linux
                   environments.
@@ -686,31 +719,37 @@
         </div>
         <ul class="insight-links">
           <li>
-            <a href="/insights/industrial-software-testing/"
-              >Testing industrial software when sensor data goes stale<span aria-hidden="true"
-                >→</span
-              ></a
-            >
+            <a href="/insights/industrial-software-testing/">Testing industrial software when sensor data goes stale<span aria-hidden="true">→</span></a>
           </li>
           <li>
-            <a href="/insights/cypress-regression-testing/"
-              >How to test an order status change in Cypress<span aria-hidden="true">→</span></a
-            >
+            <a href="/insights/cypress-regression-testing/">How to test an order status change in Cypress<span aria-hidden="true">→</span></a>
           </li>
           <li>
-            <a href="/insights/development-to-quality-engineering/"
-              >From development to QA with one validation rule<span aria-hidden="true">→</span></a
-            >
+            <a href="/insights/development-to-quality-engineering/">From development to QA with one validation rule<span aria-hidden="true">→</span></a>
           </li>
           <li>
-            <a href="/insights/cloud-deployments/"
-              >What to check after a cloud deployment<span aria-hidden="true">→</span></a
-            >
+            <a href="/insights/cloud-deployments/">What to check after a cloud deployment<span aria-hidden="true">→</span></a>
           </li>
           <li>
-            <a href="/insights/reproducing-software-defects/"
-              >How to reproduce a bug that depends on timing<span aria-hidden="true">→</span></a
-            >
+            <a href="/insights/reproducing-software-defects/">How to reproduce a bug that depends on timing<span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="/insights/playwright-migration/">Evaluating Playwright for a Cypress migration<span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="/insights/security-champions/">How Security Champions bring the SSDLC into a sprint<span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="/insights/security-acceptance-criteria/">Writing testable security acceptance criteria<span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="/insights/industrial-software-simulation/">Testing sensor behavior without equipment<span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="/insights/developer-perspective/">What writing software taught me about testing<span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="/insights/testing-this-portfolio/">How I test this portfolio<span aria-hidden="true">→</span></a>
           </li>
         </ul>
       </section>
@@ -720,8 +759,8 @@
             <p class="kicker">06 <span></span> Contact</p>
             <h2 id="contact-title">Let’s <em>talk.</em></h2>
             <p>
-              Hiring a quality engineer or planning your next release? Tell me what you’re building and
-              where you need help.
+              Hiring a quality engineer or planning a test automation project? Tell me about the role,
+              the software you’re building or a release challenge you’d like to discuss.
             </p>
             <!--email_off--><a class="email-address" href="mailto:hammad2861@gmail.com"
               >hammad2861@gmail.com
@@ -759,14 +798,11 @@
           <form
             class="contact-form"
             id="contact-form"
-            action="https://formsubmit.co/hammad2861@gmail.com"
+            action="/api/contact"
             method="post"
             data-form-endpoint="https://formsubmit.co/ajax/hammad2861@gmail.com"
             aria-label="Send Hammad a message"
           >
-            <input type="hidden" name="_subject" value="New portfolio enquiry for Hammad Malik" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
             <input
               class="honeypot"
               type="text"
@@ -824,13 +860,15 @@
             </div>
             <div class="form-field-wide privacy">
               <p>
-                All fields are required. FormSubmit forwards your details to my Gmail so I can reply.
+                All fields are required. Your message goes to my Gmail through Cloudflare and FormSubmit.
                 Please leave out sensitive information.
               </p>
               <details id="privacy">
                 <summary>How your message is handled</summary>
                 <p>
-                  FormSubmit receives your name, email, subject and message and says it retains
+                  Cloudflare checks the form and limits repeated attempts. After validation, your
+                  browser sends the form to FormSubmit. FormSubmit receives
+                  your name, email, subject and message and says it retains
                   submissions for 30 days. This period applies to FormSubmit’s copy. I receive the
                   email in Gmail. You can email me directly to ask about your data or to skip the form.
                 </p>
@@ -857,6 +895,7 @@
             <p class="form-status" id="form-status" role="status" aria-atomic="true"></p>
             <div class="recovery form-field-wide" hidden>
               <button type="button" class="copy-draft">Copy draft</button>
+              <textarea class="draft-fallback" aria-label="Full message draft" rows="8" readonly hidden></textarea>
               <!--email_off--><a href="mailto:hammad2861@gmail.com">Email Hammad directly ↗</a
               ><!--/email_off-->
             </div>

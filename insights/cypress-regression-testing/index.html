@@ -4,57 +4,39 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; upgrade-insecure-requests"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; connect-src 'self'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0e1420" />
     <meta name="robots" content="index, follow" />
-    <meta
-      name="description"
-      content="Use a focused Cypress example to test an order workflow with stable selectors, controlled data and useful failure evidence."
-    />
+    <meta name="description" content="Use a focused Cypress example to test an order workflow with stable selectors, controlled data and useful failure evidence." />
     <meta name="author" content="Hammad Malik" />
     <link rel="canonical" href="https://hammadmalik.dev/insights/cypress-regression-testing/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="How to test an order status change in Cypress | Hammad Malik" />
-    <meta
-      property="og:description"
-      content="Use a focused Cypress example to test an order workflow with stable selectors, controlled data and useful failure evidence."
-    />
+    <meta property="og:description" content="Use a focused Cypress example to test an order workflow with stable selectors, controlled data and useful failure evidence." />
     <meta property="og:url" content="https://hammadmalik.dev/insights/cypress-regression-testing/" />
     <meta property="og:site_name" content="Hammad Malik" />
     <meta property="og:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev."
-    />
+    <meta property="og:image:alt" content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev." />
     <meta property="article:published_time" content="2026-12-23" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="How to test an order status change in Cypress | Hammad Malik"
-    />
-    <meta
-      name="twitter:description"
-      content="Use a focused Cypress example to test an order workflow with stable selectors, controlled data and useful failure evidence."
-    />
+    <meta name="twitter:title" content="How to test an order status change in Cypress | Hammad Malik" />
+    <meta name="twitter:description" content="Use a focused Cypress example to test an order workflow with stable selectors, controlled data and useful failure evidence." />
     <meta name="twitter:url" content="https://hammadmalik.dev/insights/cypress-regression-testing/" />
     <meta name="twitter:image" content="https://hammadmalik.dev/assets/social-preview-v5.png" />
-    <meta
-      name="twitter:image:alt"
-      content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev."
-    />
+    <meta name="twitter:image:alt" content="Hammad Malik, Software Quality Engineer in Germany. Portrait and QR code for hammadmalik.dev." />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>How to test an order status change in Cypress | Hammad Malik</title>
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=7" />
-    <link rel="stylesheet" href="/insights/article.css?v=1" />
-    <script src="/script.js?v=6"></script>
+    <link rel="stylesheet" href="/styles.css?v=a072d71eaf88" />
+    <link rel="stylesheet" href="/insights/article.css?v=54a1d8ff8758" />
+    <script src="/script.js?v=1da17cdaea78"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -84,31 +66,11 @@
       <div class="shell bar">
         <a class="brand" href="/" aria-label="Hammad Malik, home">HM<span>.</span></a>
         <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
-          <svg
-            class="icon moon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
           </svg>
-          <svg
-            class="icon sun"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
-            />
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" />
           </svg>
         </button>
       </div>
@@ -119,26 +81,14 @@
           <div class="shell insight-measure">
             <nav aria-label="Breadcrumb">
               <a class="insight-breadcrumb" href="/#insights">
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19 12H5m7-7-7 7 7 7" />
                 </svg>
                 All insights
               </a>
             </nav>
             <h1 id="insight-title">How to test an order status change in Cypress</h1>
-            <p class="insight-intro">
-              An order ships, but the customer still sees “Pending.” A focused Cypress regression test
-              can show whether the service sent the wrong status or the page failed to display it.
-            </p>
+            <p class="insight-intro">An order ships, but the customer still sees “Pending.” A focused Cypress regression test can show whether the service sent the wrong status or the page failed to display it.</p>
             <p class="insight-byline">
               <span>By <a href="/" rel="author">Hammad Malik</a></span>
               <time datetime="2026-12-23">December 23, 2026</time>
@@ -147,43 +97,33 @@
         </header>
         <div class="shell insight-measure insight-content">
           <section>
-            <h2>Control the starting state</h2>
-            <p>
-              Prepare a test order with the status “Pending” through a supported setup endpoint. Open
-              the order page and check that the status element, located with
-              [data-cy=&quot;order-status&quot;], displays “Pending.” Give each test its own order so
-              another test cannot change the result.
-            </p>
-            <p>
-              Use the test service to mark the order as shipped. Register a cy.intercept for the next
-              order details request before reloading the page. Give it an alias such as orderDetails.
-              Let the request reach the service so the test can check the actual response.
-            </p>
-            <p>
-              After the reload, use cy.wait(&#39;@orderDetails&#39;) to check that the response
-              contains “Shipped.” Then check that the same status element now displays “Shipped.” If
-              the page promises live updates, leave it open and wait for its normal update instead of
-              reloading.
-            </p>
+            <h2 id="section-1">Control the starting state</h2>
+            <p>Create an isolated order in a test environment and confirm its status is Pending. Use a stable data attribute such as [data-cy=&quot;order-status&quot;] to locate the status. Each test should own its order so parallel runs cannot change it.</p>
+            <p>Register the intercept before the page asks for its data. This example assumes a test service that creates an isolated pending order and exposes a shipment action. The order page loads its latest state on each visit.</p>
+            <div class="insight-example">
+              <span class="insight-language">javascript</span>
+              <pre><code>cy.request(&#39;POST&#39;, &#39;/test/orders&#39;, {status: &#39;Pending&#39;})
+  .then(({body: {id}}) =&gt; {
+    cy.intercept(&#39;GET&#39;, &#39;/api/orders/&#39; + id).as(&#39;details&#39;);
+    cy.visit(&#39;/orders/&#39; + id);
+    cy.wait(&#39;@details&#39;).its(&#39;response.body.status&#39;)
+      .should(&#39;eq&#39;, &#39;Pending&#39;);
+    cy.get(&#39;[data-cy=&quot;order-status&quot;]&#39;).should(&#39;have.text&#39;, &#39;Pending&#39;);
+
+    cy.request(&#39;POST&#39;, &#39;/test/orders/&#39; + id + &#39;/ship&#39;);
+    cy.reload();
+    cy.wait(&#39;@details&#39;).its(&#39;response.body.status&#39;)
+      .should(&#39;eq&#39;, &#39;Shipped&#39;);
+    cy.get(&#39;[data-cy=&quot;order-status&quot;]&#39;).should(&#39;have.text&#39;, &#39;Shipped&#39;);
+  });</code></pre>
+            </div>
           </section>
           <section>
-            <h2>Find the first mismatch</h2>
-            <p>
-              Avoid fixed delays after a request. Cypress retries queries and assertions together, so
-              check the status text with a retryable assertion such as .should(&#39;have.text&#39;,
-              &#39;Shipped&#39;).
-            </p>
-            <p>
-              When a failure appears, inspect the command log and request details. Check whether setup
-              produced the intended order and whether the selector matched the correct element.
-              Preserve the screenshot and relevant response in CI where appropriate, with sensitive
-              data removed.
-            </p>
-            <p>
-              For example, if the response contains Shipped but the page shows Pending, inspect the
-              rendered state and any subsequent requests. A second response may have replaced the
-              first.
-            </p>
+            <h2 id="section-2">Find the first mismatch</h2>
+            <p>The intercept lets the request reach the service. Checking its response and the rendered status separates a service mismatch from a display mismatch. Cypress retries the element query and assertion while the page updates.</p>
+            <p>For a live-update workflow, first assert Pending, trigger shipment through the supported test setup, and wait for the application&#39;s normal update. Avoid fixed delays.</p>
+            <p>If the response says Shipped but the page says Pending, inspect subsequent requests and the command log. Keep a screenshot and a sanitized response in CI when useful.</p>
+            <p><a class="insight-action" href="/insights/playwright-migration/">Compare a smaller example in Cypress and Playwright</a></p>
           </section>
           <nav class="insight-pagination" aria-label="More insights">
             <a class="insight-next" href="/insights/development-to-quality-engineering/">
@@ -191,16 +131,7 @@
                 <span class="insight-next-label">Next article</span>
                 <span class="insight-next-title">From development to QA with one validation rule</span>
               </span>
-              <svg
-                class="icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14m-7-7 7 7-7 7" />
               </svg>
             </a>
@@ -215,16 +146,7 @@
         <div class="footer-links">
           <a href="#top">
             Back to top
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20V4m-7 7 7-7 7 7" />
             </svg>
           </a>

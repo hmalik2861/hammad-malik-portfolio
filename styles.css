@@ -379,6 +379,7 @@ html:not([data-theme='dark']) .sun {
     0 20px 50px #122e5d22,
     0 0 0 8px var(--paper);
 }
+.portrait picture,
 .portrait img {
   display: block;
   width: 100%;
@@ -612,6 +613,47 @@ details[open] summary .icon {
   font-size: 0.88rem;
   color: var(--ink);
   font-weight: 700;
+}
+.story details p + p:not(.tool-list) {
+  margin-top: 0.8rem;
+}
+.story strong {
+  color: var(--ink);
+}
+.examples {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.examples > p,
+.example-list p {
+  margin-top: 0.5rem;
+}
+.example-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2rem;
+  list-style: none;
+  margin: 1.6rem 0;
+}
+.example-list li {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.example-list p {
+  font-size: 0.96rem;
+}
+.examples a,
+.tool-list a {
+  color: var(--blue);
+  font-weight: 730;
+}
+.examples a:hover,
+.tool-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.draft-fallback {
+  flex-basis: 100%;
+  order: 1;
 }
 .intro-pair {
   align-items: flex-end;
@@ -908,6 +950,10 @@ textarea {
   }
 }
 @container page (max-width:60rem) {
+  /* With scripts off the open menu must scroll away with the header. */
+  .site-header:has(.menu):not(.nav-ready) {
+    position: relative;
+  }
   .desktop-nav {
     display: none;
   }
