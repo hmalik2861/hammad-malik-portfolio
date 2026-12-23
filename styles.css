@@ -664,6 +664,9 @@ details[open] summary .icon {
 .experience-item p {
   max-width: 40rem;
 }
+.experience-item p:not(.position) + p {
+  margin-top: 0.7rem;
+}
 .position {
   color: var(--ink);
   margin: 0.35rem 0 0.62rem;
