@@ -114,7 +114,7 @@ test('HTML parses, links resolve, social metadata, domain, QR and PDF agree', as
 });
 test('all sections track scroll, back to top and mobile keyboard work', async (t) => {
   const { page } = await open(t);
-  for (const id of ['work', 'experience', 'skills', 'education', 'certifications', 'contact']) {
+  for (const id of ['work', 'experience', 'skills', 'education', 'certifications', 'insights', 'contact']) {
     await page.locator('.desktop-nav a[href="#' + id + '"]').click();
     await page.waitForSelector('.desktop-nav a[href="#' + id + '"][aria-current="location"]');
     assert.ok(
@@ -143,9 +143,9 @@ test('all sections track scroll, back to top and mobile keyboard work', async (t
   await page.locator('.footer-links a[href="#home"]').click();
   await page.waitForFunction(() => window.scrollY === 0);
 });
-test('15 responsive widths and first screen actions', async (t) => {
+test('18 responsive widths and first screen actions', async (t) => {
   const { page } = await open(t);
-  for (const width of [320, 360, 375, 390, 414, 540, 541, 600, 760, 761, 768, 820, 1024, 1280, 1440]) {
+  for (const width of [320, 360, 375, 390, 414, 540, 541, 600, 760, 761, 768, 820, 960, 961, 1024, 1121, 1280, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     const size = await page.evaluate(() => [
       innerWidth,

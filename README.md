@@ -21,6 +21,12 @@ QA_BROWSER=webkit npm test
 
 On PowerShell, set `$env:QA_BROWSER = 'firefox'` or `'webkit'` before `npm test`. Remove that variable to return to Chromium. All test requests are intercepted. The test browser has no live form passthrough. Tests cover markup, QR decoding, navigation, responsive widths, keyboard access, accessibility checks, disabled scripts, provider responses, delays and duplicate sends.
 
+## Search visibility
+
+The homepage identifies Hammad Malik as the main subject of a ProfilePage. Each article in `insights/` links to the same author through `https://hammadmalik.dev/#person`. The HTML is ready to serve without a build step.
+
+When adding an article, give it a unique directory, title, description, canonical URL and publication date. Update the homepage links, next-article links, sitemap and expected article count in the SEO tests. Keep the existing Cloudflare verification TXT record in place to maintain Search Console ownership.
+
 ## Publishing
 
 Start each change from current main, use a short branch and check the pull request. The Portfolio checks job runs on pull requests and on main. GitHub Pages serves the root of main at https://hammadmalik.dev/. Preserve CNAME, .nojekyll and the case-sensitive asset names. Check the deployment status, then verify the public page and assets. Revert the affected change through a reviewed pull request if needed.

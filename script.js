@@ -173,8 +173,9 @@ try {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initContact(document.querySelector('#contact-form'));
-  initNavigation();
+  const form = document.querySelector('#contact-form');
+  if (form) initContact(form);
+  if (document.querySelector('.site-header .menu')) initNavigation();
   document.querySelector('#year').textContent = new Date().getFullYear();
   const toggle = document.querySelector('.theme-toggle');
   const dark = () => document.documentElement.dataset.theme === 'dark';
