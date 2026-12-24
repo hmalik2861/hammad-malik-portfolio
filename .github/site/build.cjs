@@ -22,7 +22,6 @@ const navigation = [
   ['skills', 'Skills'],
   ['education', 'Education'],
   ['certifications', 'Credentials'],
-  ['insights', 'Insights'],
   ['contact', 'Contact'],
 ];
 
@@ -64,16 +63,8 @@ function renderNavigation(desktop) {
     .join('\n');
 }
 
-function renderHome(articles, assets) {
-  const insights = articles
-    .map(
-      (article) => `<li>
-  <a href="${articlePath(article)}">${escape(article.title)}<span aria-hidden="true">→</span></a>
-</li>`,
-    )
-    .join('\n');
+function renderHome(assets) {
   const fields = {
-    INSIGHTS: insights,
     DESKTOP_NAV: renderNavigation(true),
     MOBILE_NAV: renderNavigation(false),
     STYLES: assets.styles,
@@ -237,11 +228,11 @@ ${jsonLd}
         <header class="insight-hero">
           <div class="shell insight-measure">
             <nav aria-label="Breadcrumb">
-              <a class="insight-breadcrumb" href="/#insights">
+              <a class="insight-breadcrumb" href="/#work">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19 12H5m7-7-7 7 7 7" />
                 </svg>
-                All insights
+                Selected work
               </a>
             </nav>
             <h1 id="insight-title">${escape(title)}</h1>
@@ -416,7 +407,7 @@ function main(args) {
     articleStyles: versionedAsset('insights/article.css'),
   };
   const outputs = new Map([
-    ['index.html', renderHome(articles, assets)],
+    ['index.html', renderHome(assets)],
     ['sitemap.xml', renderSitemap(articles)],
   ]);
   for (const [index, article] of articles.entries()) {

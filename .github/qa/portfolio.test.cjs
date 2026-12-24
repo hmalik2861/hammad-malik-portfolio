@@ -116,13 +116,14 @@ test('HTML parses, links resolve, social metadata, domain, QR and PDF agree', as
 });
 test('all sections track scroll, back to top and mobile keyboard work', async (t) => {
   const { page } = await open(t);
+  assert.equal(await page.locator('#insights, a[href$="#insights"]').count(), 0);
+  assert.match(await page.locator('#certifications + #contact .kicker').innerText(), /^05\s+Contact$/i);
   for (const id of [
     'work',
     'experience',
     'skills',
     'education',
     'certifications',
-    'insights',
     'contact',
   ]) {
     await page.locator('.desktop-nav a[href="#' + id + '"]').click();
