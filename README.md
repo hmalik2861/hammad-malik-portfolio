@@ -2,7 +2,7 @@
 
 [Portfolio](https://hammadmalik.dev/) · [Release checks](https://github.com/hmalik2861/hammad-malik-portfolio/actions/workflows/quality.yml)
 
-GitHub Pages serves the static site from the root of main. A small Node.js generator creates the homepage, articles and sitemap. Visitors need no JavaScript to read the site. Cloudflare handles the contact form validation on a single route.
+GitHub Pages serves the static site from the root of main. A small Node.js generator creates the homepage and sitemap. Visitors need no JavaScript to read the site. Cloudflare handles the contact form validation on a single route.
 
 ## Engineering examples
 
@@ -14,9 +14,9 @@ These are independent demonstrations with sample data. Each README includes setu
 
 ## Editing the site
 
-Use Node.js 24. Edit `.github/site/home.html` for the homepage, and `.github/site/build.cjs` for shared templates and navigation. Article sources are in `.github/site/existing.json` and `.github/site/new.json`. Append new articles to the latter with a stable slug, publication date, unique title, description, introduction and sections. Each section supports paragraphs, code, a table, a flow diagram and a related link.
+Use Node.js 24. Edit `.github/site/home.html` for the homepage, and `.github/site/build.cjs` for navigation and the sitemap.
 
-Run these commands from the repository root. Generation uses only Node built-ins. Commit the generated HTML and sitemap alongside the sources. The check compares all outputs and reports stale, missing or orphaned pages. Shared CSS and JavaScript URLs change automatically when the files change.
+Run these commands from the repository root. Generation uses only Node built-ins. Commit the generated HTML and sitemap alongside the sources. The check compares all outputs and reports stale or missing files. Shared CSS and JavaScript URLs change automatically when the files change.
 
 ```sh
 node .github/site/build.cjs
@@ -37,7 +37,7 @@ QA_BROWSER=firefox npm test --prefix .github/qa
 QA_BROWSER=webkit npm test --prefix .github/qa
 ```
 
-On PowerShell, set `$env:QA_BROWSER` before each run. See the [migration README](examples/cypress-to-playwright/) for the additional Cypress run. The browser suite intercepts all form requests, including native submissions. The tests cover the rendered pages, keyboard and mobile behavior, accessibility, structured data, article links, the social QR code, contact validation, uncertain delivery and duplicate sends.
+On PowerShell, set `$env:QA_BROWSER` before each run. See the [migration README](examples/cypress-to-playwright/) for the additional Cypress run. The browser suite intercepts all form requests, including native submissions. The tests cover the homepage, keyboard and mobile behavior, accessibility, structured data, internal links, the social QR code, contact validation, uncertain delivery and duplicate sends.
 
 ## Contact flow
 
@@ -56,7 +56,7 @@ A GET on the contact route should return 405 and Allow POST. Test delivery only 
 
 ## Publishing and HTTPS
 
-Start from current main, open a pull request and wait for Portfolio checks. Preserve CNAME, .nojekyll, asset names and the DNS TXT record for Search Console ownership. Verify both hostnames, deep links, the sitemap, the résumé and the published pages. To roll back a coordinated release, revert the site first and then the Worker if needed.
+Start from current main, open a pull request and wait for Portfolio checks. Preserve CNAME, .nojekyll, asset names and the DNS TXT record for Search Console ownership. Verify both hostnames, deep links, the sitemap, the résumé and the published homepage. To roll back a coordinated release, revert the site first and then the Worker if needed.
 
 Cloudflare redirects public HTTP to HTTPS. GitHub Pages reported the proxied apex and www as ineligible for a native certificate at this release. Cloudflare's Full encryption setting remains unchanged. The edge certificate alone does not establish that the GitHub origin can be authenticated.
 
