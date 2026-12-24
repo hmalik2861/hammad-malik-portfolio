@@ -60,6 +60,7 @@ test('robots and sitemap advertise all published canonical pages', () => {
 });
 
 test('each page has unique metadata, valid structured data and resolvable local links', () => {
+  const linksByPage = new Map();
   const titles = new Set(),
     descriptions = new Set();
   for (const url of sitemapURLs()) {
@@ -104,9 +105,6 @@ test('each page has unique metadata, valid structured data and resolvable local 
       assert.ok(profile && hasType(profile.mainEntity, 'Person'), 'ProfilePage with Person');
       assert.equal(profile.mainEntity['@id'], site + '#person');
       assert.ok(fs.existsSync(path.join(root, new URL(profile.mainEntity.image).pathname.slice(1))));
-      const links = tags('a').map((a) => new URL(attr(a, 'href'), url).href);
-      for (const u of sitemapURLs().filter((u) => u !== site))
-        assert.ok(links.includes(u), 'Unlinked article ' + u);
       const sameAs = [profile.mainEntity.sameAs].flat();
       assert.ok(
         sameAs.some((s) => /^https:\/\/(www\.)?github\.com\//i.test(s)),
@@ -125,11 +123,14 @@ test('each page has unique metadata, valid structured data and resolvable local 
     }
     const ids = nodes.map((n) => attr(n, 'id')).filter(Boolean);
     assert.equal(new Set(ids).size, ids.length, file + ' duplicate ids');
+    const links = new Set();
+    linksByPage.set(url, links);
     for (const a of tags('a')) {
       const href = attr(a, 'href');
       if (!href) continue;
       const link = new URL(href, url);
       if (link.origin !== origin) continue;
+      links.add(link.origin + link.pathname);
       const local = link.pathname.endsWith('/') ? fileFor(link.href) : link.pathname.slice(1);
       assert.ok(fs.existsSync(path.join(root, local)), file + ' broken link ' + href);
       if (link.hash && local.endsWith('.html')) {
@@ -141,6 +142,14 @@ test('each page has unique metadata, valid structured data and resolvable local 
       }
     }
   }
+  // Follow case study links and article pagination from the homepage.
+  const reachable = new Set([site]);
+  for (const page of reachable) {
+    for (const href of linksByPage.get(page)) {
+      if (linksByPage.has(href)) reachable.add(href);
+    }
+  }
+  for (const url of linksByPage.keys()) assert.ok(reachable.has(url), 'Unreachable page ' + url);
 });
 
 test('homepage exposes experience, certifications and profile expertise', () => {

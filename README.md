@@ -1,6 +1,6 @@
 # Hammad Malik — Software Quality Engineer
 
-[Portfolio](https://hammadmalik.dev/) · [Engineering notes](https://hammadmalik.dev/#insights) · [Release checks](https://github.com/hmalik2861/hammad-malik-portfolio/actions/workflows/quality.yml)
+[Portfolio](https://hammadmalik.dev/) · [Release checks](https://github.com/hmalik2861/hammad-malik-portfolio/actions/workflows/quality.yml)
 
 GitHub Pages serves the static site from the root of main. A small Node.js generator creates the homepage, articles and sitemap. Visitors need no JavaScript to read the site. Cloudflare handles the contact form validation on a single route.
 
